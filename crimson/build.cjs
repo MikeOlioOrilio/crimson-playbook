@@ -22,7 +22,8 @@ function scripts(prefix='',slug=null){
  const gapHelpVersion=slug==='gap-help-recover'?'?v=gap-help-shell':'';
  const version=slug==='baseline-screen-slip'?'?v=box-one':gapHelpVersion;
  const content=slug?`<script src="${prefix}content/${slug}.js${version}"></script>`:'';
- return `${catalogScript(prefix)}${content}<script src="${prefix}assets/court.js${gapHelpVersion}"></script><script src="${prefix}assets/app.js${gapHelpVersion||'?v=play-video'}"></script><script type="module" src="${prefix}assets/${slug?'play-access':'library'}.js?v=practice-order"></script>`;
+ const view=slug?'play-access.js?v=practice-order':'library.js?v=team-back';
+ return `${catalogScript(prefix)}${content}<script src="${prefix}assets/court.js${gapHelpVersion}"></script><script src="${prefix}assets/app.js${gapHelpVersion||'?v=play-video'}"></script><script type="module" src="${prefix}assets/${view}"></script>`;
 }
 const counts=Object.fromEntries(Object.keys(cats).map(c=>[c,plays.filter(p=>p.category===c).length]));
 const fundamentals=require('./lessons/fundamentals.cjs');

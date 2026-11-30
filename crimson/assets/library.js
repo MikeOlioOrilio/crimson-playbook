@@ -1,9 +1,21 @@
 import {readTeam, checkCoach, unlockCoach, clearCoach, isAdmin, logoutAdmin} from './firebase-store.js';
-import {visiblePlays, friendlyError} from './access-model.js?v=practice-order';
+import {visiblePlays, friendlyError, teamSelection} from './access-model.js?v=practice-order';
 const $ = id => document.getElementById(id), C = window.CrimsonCourt, catalog = window.CRIMSON_CATALOG;
 const categories = {all: 'All categories', drills: 'Drills', offense: 'Offensive Plays / Strategies', defense: 'Defensive Plays / Strategies', inbounds: 'Inbounding Plays'};
 const wantsCoach = new URLSearchParams(location.search).get('view') === 'coach';
-let team = {selectedSlugs: [], title: '', note: ''}, coach = false, ready = false;
+const returningToTeam = !wantsCoach && window.performance?.getEntriesByType('navigation')[0]?.type === 'back_forward';
+const teamSnapshotKey = 'crimson.team.library.v1';
+let team = {selectedSlugs: [], title: '', note: ''}, coach = false, ready = false, loading = false;
+
+function savedTeam() {
+  try {
+    const selection = JSON.parse(sessionStorage.getItem(teamSnapshotKey));
+    return selection ? teamSelection(selection) : null;
+  } catch {
+    return null;
+  }
+}
+
 function render() {
   const all = ready ? visiblePlays(catalog, team, coach) : [];
   const practicePositions = new Map(all.map((play, index) => [play.slug, index + 1]));
@@ -21,31 +33,63 @@ function render() {
   if (ready && !plays.length) $('cards').innerHTML = `<div class="empty"><h3>${all.length ? 'No matching plays' : 'Your team’s plays are coming soon'}</h3><p>${all.length ? 'Try another search or category.' : 'Your coach has not selected any plays yet. Check back after your next practice.'}</p></div>`;
 }
 function status(message) {$('library-status').textContent = message; $('library-status').hidden = !message;}
+
+function showLibrary(selection, isCoach) {
+  team = selection;
+  coach = isCoach;
+  $('coach-login').hidden = !wantsCoach || coach;
+  $('library-content').hidden = wantsCoach && !coach;
+  $('leave-coach').hidden = !coach;
+  $('view-label').textContent = coach ? 'COACH VIEW · COMPLETE LIBRARY' : 'TEAM VIEW · CURRENT FOCUS';
+  $('team-title').textContent = coach ? 'Your complete playbook' : team.title;
+  $('team-note').textContent = coach ? 'Review every drill and play. Switch to Team View to see exactly what your players see.' : team.note || 'Learn these plays together. Watch the movement, then walk through the teaching steps.';
+  ready = !wantsCoach || coach;
+  render();
+}
+
 async function load() {
-  ready = false; coach = false; render();
+  if (loading) return;
+  loading = true;
+  const keepTeam = !wantsCoach && ready;
+  if (!keepTeam) {
+    ready = false;
+    coach = false;
+    render();
+  }
   $('retry-library').hidden = true;
-  status('Loading your team’s playbook…');
+  status(keepTeam ? '' : 'Loading your team’s playbook…');
   try {
-    team = await readTeam();
-    if (wantsCoach) coach = await isAdmin() || await checkCoach();
-    $('coach-login').hidden = !wantsCoach || coach;
-    $('library-content').hidden = wantsCoach && !coach;
-    $('leave-coach').hidden = !coach;
-    $('view-label').textContent = coach ? 'COACH VIEW · COMPLETE LIBRARY' : 'TEAM VIEW · CURRENT FOCUS';
-    $('team-title').textContent = coach ? 'Your complete playbook' : team.title;
-    $('team-note').textContent = coach ? 'Review every drill and play. Switch to Team View to see exactly what your players see.' : team.note || 'Learn these plays together. Watch the movement, then walk through the teaching steps.';
-    ready = !wantsCoach || coach; status(''); render();
+    const selection = await readTeam();
+    const isCoach = wantsCoach && (await isAdmin() || await checkCoach());
+    if (!keepTeam || JSON.stringify(selection) !== JSON.stringify(team)) showLibrary(selection, isCoach);
+    if (!wantsCoach) {
+      try {sessionStorage.setItem(teamSnapshotKey, JSON.stringify(selection));} catch {}
+    }
+    status('');
     if (wantsCoach && !coach) $('coach-pin').focus();
     const slug = location.hash.replace(/^#\/?/, '');
     if (visiblePlays(catalog, team, coach).some(p => p.slug === slug)) location.replace(`${slug}/index.html${coach ? '?view=coach' : ''}`);
   } catch (error) {
-    status(friendlyError(error)); $('retry-library').hidden = false;
-    $('coach-login').hidden = true; $('library-content').hidden = true;
+    status(keepTeam ? 'Couldn’t refresh the practice plan. Showing the last loaded plays.' : friendlyError(error));
+    $('retry-library').hidden = false;
+    if (!keepTeam) {
+      $('coach-login').hidden = true;
+      $('library-content').hidden = true;
+    }
+  } finally {
+    loading = false;
   }
 }
 $('search').addEventListener('input', render);
+$('cards').addEventListener('click', event => {
+  if (wantsCoach || !event.target.closest('.play-card')) return;
+  try {history.replaceState({...history.state, crimsonTeamSearch: $('search').value}, '');} catch {}
+});
 window.addEventListener('hashchange', render);
-window.addEventListener('pageshow', event => {if (event.persisted) load();});
+window.addEventListener('pageshow', event => {
+  if (event.persisted) load();
+  else if (returningToTeam && ready) render();
+});
 $('retry-library').onclick = load;
 $('coach-login-form').onsubmit = async event => {
   event.preventDefault(); const button = $('unlock-coach'); button.disabled = true;
@@ -55,4 +99,10 @@ $('coach-login-form').onsubmit = async event => {
   finally {button.disabled = false;}
 };
 $('leave-coach').onclick = async () => {clearCoach(); try {await logoutAdmin();} finally {location.href = 'index.html';}};
+if (returningToTeam) {
+  const search = window.history?.state?.crimsonTeamSearch;
+  if (typeof search === 'string') $('search').value = search;
+  const selection = savedTeam();
+  if (selection) showLibrary(selection, false);
+}
 load();
