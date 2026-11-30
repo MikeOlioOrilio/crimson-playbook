@@ -26,6 +26,8 @@ jobs:
         with:
           node-version: '22'
           package-manager-cache: false
+      - name: Check product navigation and certificate cards
+        run: node --test scripts/product-ui.test.cjs
       - name: Build the public site
         run: node scripts/build-hosting.cjs
       - name: Install Firebase CLI

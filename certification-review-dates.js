@@ -3,7 +3,8 @@
   const endpoint='https://learn.realknowledgeonline.com/api/certification-audit-dates';
   const cards=[...document.querySelectorAll('[data-certification-course]')];
   if(!cards.length)return;
-  const courseIds=new Set(['general-ai-certification','managing-ai-certification','security-certification','safe-ai-agents-certification','ai-fraud-prevention-certification','personal-scam-prevention-certification','workplace-information-protection-certification','personal-safe-ai-use-certification','payment-card-security-certification','business-ethics-certification','personal-finance-certification']);
+  if(!globalThis.RealKnowledgeProducts)return;
+  const courseIds=new Set(globalThis.RealKnowledgeProducts.listProducts({kind:'certification'}).map(product=>product.id));
   const civilDate=new Intl.DateTimeFormat('en-US',{year:'numeric',month:'long',day:'numeric',timeZone:'UTC'});
   function show(card,value,note='',state='unavailable') {
     card.querySelector('[data-audit-date]').textContent=value;

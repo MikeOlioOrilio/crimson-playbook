@@ -16,6 +16,7 @@
   <script src="loading-status.js?v=loading-20261122" defer></script>
   <link rel="stylesheet" href="public-chat.css?v=public-guide-20261121-user-alignment">
   <script src="public-chat.js?v=public-guide-20261120" defer></script>
+  <script src="product-registry.js?v=products-20261130" defer></script>
   <script src="navigation.js" defer></script>
   <script src="certification-review-dates.js?v=certification-audits-20261125-clean-labels" defer></script>
   <script type="module" src="account-navigation.js?v=loading-20261122"></script>
@@ -141,7 +142,7 @@
           <h2 id="individual-focus-title">Individual Focus</h2>
           <p>Build practical money habits, use AI thoughtfully, and recognize scams. Choose learning for your own everyday decisions.</p>
         </div>
-        <article class="certification-choice" id="personal-finance" aria-labelledby="personal-finance-title">
+        <article class="certification-choice" id="personal-finance" aria-labelledby="personal-finance-title" data-product-id="personal-finance-certification">
           <p class="eyebrow">EVERYDAY MONEY SKILLS</p>
           <h3 id="personal-finance-title">Personal Finance Essentials Certification</h3>
           <p>Build U.S.-focused knowledge for managing your own money. Learn to plan spending, understand credit and debt, build savings, and compare financial choices.</p>
@@ -149,7 +150,7 @@
           <a class="button secondary" href="https://learn.realknowledgeonline.com/certification/personal-finance/">View Personal Finance Essentials</a>
           <p class="certification-audit" data-certification-course="personal-finance-certification"><a href="#review-process">GPT/Claude/Gemini Audit Date:</a> <span data-audit-date>Date unavailable</span><small data-audit-status hidden></small></p>
         </article>
-        <article class="certification-choice" id="personal-ai" aria-labelledby="personal-ai-title">
+        <article class="certification-choice" id="personal-ai" aria-labelledby="personal-ai-title" data-product-id="personal-safe-ai-use-certification">
           <p class="eyebrow">SAFE AI FOR EVERYDAY LIFE</p>
           <h3 id="personal-ai-title">Personal Safe AI Use Certification</h3>
           <p>Understand what AI can do, check important answers, protect your own and your family’s information, and stay in control of connected apps and actions.</p>
@@ -157,7 +158,7 @@
           <a class="button secondary" href="https://learn.realknowledgeonline.com/certification/personal-ai/">View Personal Safe AI Use</a>
           <p class="certification-audit" data-certification-course="personal-safe-ai-use-certification"><a href="#review-process">GPT/Claude/Gemini Audit Date:</a> <span data-audit-date>Date unavailable</span><small data-audit-status hidden></small></p>
         </article>
-        <article class="certification-choice" id="personal-scams" aria-labelledby="personal-scams-title">
+        <article class="certification-choice" id="personal-scams" aria-labelledby="personal-scams-title" data-product-id="personal-scam-prevention-certification">
           <p class="eyebrow">MONEY, ACCOUNTS &amp; PERSONAL INFORMATION</p>
           <h3 id="personal-scams-title">Personal Scam Prevention Certification</h3>
           <p>Practice checking suspicious messages, social media requests, online shops, and money demands. Learn how to get help after a suspected scam.</p>
@@ -172,7 +173,7 @@
           <h2 id="professional-focus-title">Professional Focus</h2>
           <p>Choose training for employees, supervisors, and managers in ethics, information and payment security, fraud awareness, and responsible AI use. Enroll on your own or through your company.</p>
         </div>
-        <article class="certification-choice" id="general-use" aria-labelledby="general-title">
+        <article class="certification-choice" id="general-use" aria-labelledby="general-title" data-product-id="general-ai-certification">
           <p class="eyebrow">AI FOUNDATIONS FOR EMPLOYEES</p>
           <h3 id="general-title">General Use AI Certification</h3>
           <p>Build an employee foundation for using AI within company guidelines, checking answers, protecting work information, and knowing when to ask for help.</p>
@@ -180,7 +181,7 @@
           <a class="button secondary" href="https://learn.realknowledgeonline.com/certification/">View General Use AI</a>
           <p class="certification-audit" data-certification-course="general-ai-certification"><a href="#review-process">GPT/Claude/Gemini Audit Date:</a> <span data-audit-date>Date unavailable</span><small data-audit-status hidden></small></p>
         </article>
-        <article class="certification-choice" id="everyday-security" aria-labelledby="security-title">
+        <article class="certification-choice" id="everyday-security" aria-labelledby="security-title" data-product-id="security-certification">
           <p class="eyebrow">EVERYDAY EMPLOYEE SECURITY</p>
           <h3 id="security-title">Everyday Security Certification</h3>
           <p>Learn the everyday habits employees need to spot phishing, protect sign-ins, follow workplace procedures, and report suspected incidents.</p>
@@ -188,7 +189,7 @@
           <a class="button secondary" href="https://learn.realknowledgeonline.com/certification/security/">View Everyday Security</a>
           <p class="certification-audit" data-certification-course="security-certification"><a href="#review-process">GPT/Claude/Gemini Audit Date:</a> <span data-audit-date>Date unavailable</span><small data-audit-status hidden></small></p>
         </article>
-        <article class="certification-choice" id="business-ethics" aria-labelledby="business-ethics-title">
+        <article class="certification-choice" id="business-ethics" aria-labelledby="business-ethics-title" data-product-id="business-ethics-certification">
           <p class="eyebrow">EMPLOYEES &amp; SUPERVISORS</p>
           <h3 id="business-ethics-title">Business Ethics and Reporting Concerns Certification</h3>
           <p>Practice handling conflicts of interest, gifts, record accuracy, and pressure to cut corners. Learn how to raise concerns and how supervisors should respond.</p>
@@ -196,7 +197,7 @@
           <a class="button secondary" href="https://learn.realknowledgeonline.com/certification/business-ethics/">View Business Ethics and Reporting Concerns</a>
           <p class="certification-audit" data-certification-course="business-ethics-certification"><a href="#review-process">GPT/Claude/Gemini Audit Date:</a> <span data-audit-date>Date unavailable</span><small data-audit-status hidden></small></p>
         </article>
-        <article class="certification-choice" id="payment-card-security" aria-labelledby="payment-card-title">
+        <article class="certification-choice" id="payment-card-security" aria-labelledby="payment-card-title" data-product-id="payment-card-security-certification">
           <p class="eyebrow">EMPLOYEES WHO HANDLE PAYMENTS</p>
           <h3 id="payment-card-title">Payment Card Security Awareness Certification</h3>
           <p>Practice safer decisions when accepting payments, handling card information, checking payment equipment, and responding to unusual requests.</p>
@@ -205,7 +206,7 @@
           <a class="button secondary" href="https://learn.realknowledgeonline.com/certification/payment-cards/">View Payment Card Security Awareness</a>
           <p class="certification-audit" data-certification-course="payment-card-security-certification"><a href="#review-process">GPT/Claude/Gemini Audit Date:</a> <span data-audit-date>Date unavailable</span><small data-audit-status hidden></small></p>
         </article>
-        <article class="certification-choice" id="information-protection" aria-labelledby="information-title">
+        <article class="certification-choice" id="information-protection" aria-labelledby="information-title" data-product-id="workplace-information-protection-certification">
           <p class="eyebrow">COMPANY, CUSTOMER &amp; EMPLOYEE INFORMATION</p>
           <h3 id="information-title">Workplace Information Protection Certification</h3>
           <p>Practice handling sensitive information across email, shared files, AI tools, devices, and paper records while following your organization’s rules.</p>
@@ -213,7 +214,7 @@
           <a class="button secondary" href="https://learn.realknowledgeonline.com/certification/information-protection/">View Workplace Information Protection</a>
           <p class="certification-audit" data-certification-course="workplace-information-protection-certification"><a href="#review-process">GPT/Claude/Gemini Audit Date:</a> <span data-audit-date>Date unavailable</span><small data-audit-status hidden></small></p>
         </article>
-        <article class="certification-choice" id="business-fraud" aria-labelledby="fraud-title">
+        <article class="certification-choice" id="business-fraud" aria-labelledby="fraud-title" data-product-id="ai-fraud-prevention-certification">
           <p class="eyebrow">PAYMENTS, PAYROLL &amp; TRUSTED REQUESTS</p>
           <h3 id="fraud-title">AI Impersonation and Business Fraud Prevention Certification</h3>
           <p>Verify sensitive business requests, even when an email, voice, or video appears familiar. Practice decisions for finance, HR, customer service, and other roles.</p>
@@ -221,7 +222,7 @@
           <a class="button secondary" href="https://learn.realknowledgeonline.com/certification/fraud/">View Business Fraud Prevention</a>
           <p class="certification-audit" data-certification-course="ai-fraud-prevention-certification"><a href="#review-process">GPT/Claude/Gemini Audit Date:</a> <span data-audit-date>Date unavailable</span><small data-audit-status hidden></small></p>
         </article>
-        <article class="certification-choice" id="managing-ai" aria-labelledby="management-title">
+        <article class="certification-choice" id="managing-ai" aria-labelledby="management-title" data-product-id="managing-ai-certification">
           <p class="eyebrow">MANAGERS &amp; TEAM LEADS</p>
           <h3 id="management-title">Managing General AI Use Certification</h3>
           <p>Learn to guide a team’s use of AI, put policy into practice, review risk and costs, and respond when an AI-assisted process goes wrong.</p>
@@ -229,7 +230,7 @@
           <a class="button secondary" href="https://learn.realknowledgeonline.com/certification/managing/">View Managing General AI Use</a>
           <p class="certification-audit" data-certification-course="managing-ai-certification"><a href="#review-process">GPT/Claude/Gemini Audit Date:</a> <span data-audit-date>Date unavailable</span><small data-audit-status hidden></small></p>
         </article>
-        <article class="certification-choice" id="safe-ai-agents" aria-labelledby="agents-title">
+        <article class="certification-choice" id="safe-ai-agents" aria-labelledby="agents-title" data-product-id="safe-ai-agents-certification">
           <p class="eyebrow">AI ASSISTANTS THAT CAN ACT</p>
           <h3 id="agents-title">Safe AI Agents and Automation Certification</h3>
           <p>Give assistants clear boundaries, protect connected accounts and files, review consequential actions, and stop unexpected activity.</p>

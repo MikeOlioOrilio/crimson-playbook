@@ -3,6 +3,7 @@
 const {execFileSync} = require('node:child_process');
 const {cpSync, lstatSync, mkdirSync, mkdtempSync, readdirSync, realpathSync, renameSync, rmSync} = require('node:fs');
 const {dirname, extname, join, resolve} = require('node:path');
+const {syncPublicPages} = require('./product-ui.cjs');
 
 const root = realpathSync(resolve(__dirname, '..'));
 const temporary = mkdtempSync(join(root, '.hosting-build-'));
@@ -40,12 +41,13 @@ try {
 
   for (const path of [
     'index.html', 'individuals.html', 'business.html', 'certifications.html', 'privacy.html',
-    'loading-status.js', 'loading-status.css', 'app.js', 'navigation.js', 'account-navigation.js', 'certification-review-dates.js', 'styles.css', 'public-chat.js', 'public-chat.css', 'assets/logo.jpg',
+    'loading-status.js', 'loading-status.css', 'app.js', 'navigation.js', 'product-registry.js', 'account-navigation.js', 'certification-review-dates.js', 'styles.css', 'public-chat.js', 'public-chat.css', 'assets/logo.jpg',
     'admin/index.html', 'admin/instructor-guide.html', 'admin/admin.css', 'admin/admin.js',
     'admin/deployment.js', 'admin/firebase.js', 'admin/firebase-config.js'
   ]) {
     copyFile(join(root, path), join(staged, path));
   }
+  syncPublicPages(staged);
 
   const crimsonOutput = join(staged, 'crimson');
   copyFile(join(crimsonSource, 'index.html'), join(crimsonOutput, 'index.html'));

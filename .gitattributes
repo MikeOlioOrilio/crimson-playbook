@@ -1,0 +1,7 @@
+# Keep generated product content reproducible across Windows and Linux builds.
+/product-registry.js text eol=lf
+/index.html text eol=lf
+/business.html text eol=lf
+/individuals.html text eol=lf
+/certifications.html text eol=lf
+/privacy.html text eol=lf
