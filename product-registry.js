@@ -949,10 +949,340 @@ const definition = {
       "billingModel": "consultation-request",
       "contactHref": "https://realknowledgeonline.com/business.html#consulting",
       "contactAccountPrefill": false
+    },
+    {
+      "id": "business-finance-certification",
+      "name": "Practical Business Finance and Accounting Certification",
+      "kind": "certification",
+      "focus": "professional",
+      "path": "/certification/business-finance/",
+      "businessAssignable": true,
+      "standaloneCheckout": true,
+      "offer": "businessFinanceCertification",
+      "grantKey": "businessFinanceCertification",
+      "grantLabel": "Practical Business Finance and Accounting Certification",
+      "accessCollection": "businessFinanceCertificationAccess",
+      "checkoutAttemptsCollection": "businessFinanceCertificationCheckoutAttempts",
+      "checkoutDefaults": {
+        "name": "Real Knowledge Practical Business Finance and Accounting Certification",
+        "description": "Read financial statements, interpret ratios and cash flow, question forecasts and financial assumptions, and recognize when specialist review is needed. One payment includes the exam and future renewals.",
+        "unitAmount": 1499,
+        "automaticTax": false
+      },
+      "requireConfiguredPrice": false,
+      "adminFormId": "business-finance-certification-billing",
+      "adminPrefix": "business-finance-certification",
+      "certificateKey": "businessFinance",
+      "certificatePrefix": "RK-BFA-",
+      "progressCollection": "businessFinanceCertificationProgress",
+      "standaloneOrder": 14,
+      "navigation": [
+        {
+          "group": "Certifications",
+          "label": "Business Finance and Accounting",
+          "order": 12,
+          "href": "https://learn.realknowledgeonline.com/certification/business-finance/"
+        }
+      ],
+      "publicAnchor": "business-finance",
+      "publicPath": "certifications.html#business-finance",
+      "publicTitleId": "business-finance-title",
+      "cardOrder": 12,
+      "actionLabel": "View Business Finance and Accounting",
+      "contactFrom": "business-finance-certification",
+      "contactBackLabel": "Back to Practical Business Finance and Accounting Certification",
+      "adminTitle": "Business Finance and Accounting",
+      "adminSaveLabel": "Save business finance and accounting certification pricing",
+      "companyInvoiceEligible": true,
+      "billingModel": "one-time",
+      "contactHref": "/certification/business-finance/",
+      "contactAccountPrefill": true,
+      "helperLinks": [
+        {
+          "key": "businessFinance",
+          "label": "Business Finance and Accounting",
+          "target": "path"
+        }
+      ]
+    },
+    {
+      "id": "business-marketing-certification",
+      "name": "Practical Marketing and Sales Certification",
+      "kind": "certification",
+      "focus": "professional",
+      "path": "/certification/business-marketing/",
+      "businessAssignable": true,
+      "standaloneCheckout": true,
+      "offer": "businessMarketingCertification",
+      "grantKey": "businessMarketingCertification",
+      "grantLabel": "Practical Marketing and Sales Certification",
+      "accessCollection": "businessMarketingCertificationAccess",
+      "checkoutAttemptsCollection": "businessMarketingCertificationCheckoutAttempts",
+      "checkoutDefaults": {
+        "name": "Real Knowledge Practical Marketing and Sales Certification",
+        "description": "Evaluate customer research, positioning, campaign results, sales forecasts and marketing spending using practical business judgment. One payment includes the exam and future renewals.",
+        "unitAmount": 1499,
+        "automaticTax": false
+      },
+      "requireConfiguredPrice": false,
+      "adminFormId": "business-marketing-certification-billing",
+      "adminPrefix": "business-marketing-certification",
+      "certificateKey": "businessMarketing",
+      "certificatePrefix": "RK-BMK-",
+      "progressCollection": "businessMarketingCertificationProgress",
+      "standaloneOrder": 15,
+      "navigation": [
+        {
+          "group": "Certifications",
+          "label": "Marketing and Sales",
+          "order": 13,
+          "href": "https://learn.realknowledgeonline.com/certification/business-marketing/"
+        }
+      ],
+      "publicAnchor": "business-marketing",
+      "publicPath": "certifications.html#business-marketing",
+      "publicTitleId": "business-marketing-title",
+      "cardOrder": 13,
+      "actionLabel": "View Marketing and Sales",
+      "contactFrom": "business-marketing-certification",
+      "contactBackLabel": "Back to Practical Marketing and Sales Certification",
+      "adminTitle": "Marketing and Sales",
+      "adminSaveLabel": "Save marketing and sales certification pricing",
+      "companyInvoiceEligible": true,
+      "billingModel": "one-time",
+      "contactHref": "/certification/business-marketing/",
+      "contactAccountPrefill": true,
+      "helperLinks": [
+        {
+          "key": "businessMarketing",
+          "label": "Marketing and Sales",
+          "target": "path"
+        }
+      ]
+    },
+    {
+      "id": "business-leadership-certification",
+      "name": "Practical Management and Leadership Certification",
+      "kind": "certification",
+      "focus": "professional",
+      "path": "/certification/business-leadership/",
+      "businessAssignable": true,
+      "standaloneCheckout": true,
+      "offer": "businessLeadershipCertification",
+      "grantKey": "businessLeadershipCertification",
+      "grantLabel": "Practical Management and Leadership Certification",
+      "accessCollection": "businessLeadershipCertificationAccess",
+      "checkoutAttemptsCollection": "businessLeadershipCertificationCheckoutAttempts",
+      "checkoutDefaults": {
+        "name": "Real Knowledge Practical Management and Leadership Certification",
+        "description": "Set expectations, delegate responsibly, evaluate performance, handle concerns and lead practical organizational change. One payment includes the exam and future renewals.",
+        "unitAmount": 1499,
+        "automaticTax": false
+      },
+      "requireConfiguredPrice": false,
+      "adminFormId": "business-leadership-certification-billing",
+      "adminPrefix": "business-leadership-certification",
+      "certificateKey": "businessLeadership",
+      "certificatePrefix": "RK-BML-",
+      "progressCollection": "businessLeadershipCertificationProgress",
+      "standaloneOrder": 16,
+      "navigation": [
+        {
+          "group": "Certifications",
+          "label": "Management and Leadership",
+          "order": 14,
+          "href": "https://learn.realknowledgeonline.com/certification/business-leadership/"
+        }
+      ],
+      "publicAnchor": "business-leadership",
+      "publicPath": "certifications.html#business-leadership",
+      "publicTitleId": "business-leadership-title",
+      "cardOrder": 14,
+      "actionLabel": "View Management and Leadership",
+      "contactFrom": "business-leadership-certification",
+      "contactBackLabel": "Back to Practical Management and Leadership Certification",
+      "adminTitle": "Management and Leadership",
+      "adminSaveLabel": "Save management and leadership certification pricing",
+      "companyInvoiceEligible": true,
+      "billingModel": "one-time",
+      "contactHref": "/certification/business-leadership/",
+      "contactAccountPrefill": true,
+      "helperLinks": [
+        {
+          "key": "businessLeadership",
+          "label": "Management and Leadership",
+          "target": "path"
+        }
+      ]
+    },
+    {
+      "id": "business-strategy-certification",
+      "name": "Practical Business Strategy and Due Diligence Certification",
+      "kind": "certification",
+      "focus": "professional",
+      "path": "/certification/business-strategy/",
+      "businessAssignable": true,
+      "standaloneCheckout": true,
+      "offer": "businessStrategyCertification",
+      "grantKey": "businessStrategyCertification",
+      "grantLabel": "Practical Business Strategy and Due Diligence Certification",
+      "accessCollection": "businessStrategyCertificationAccess",
+      "checkoutAttemptsCollection": "businessStrategyCertificationCheckoutAttempts",
+      "checkoutDefaults": {
+        "name": "Real Knowledge Practical Business Strategy and Due Diligence Certification",
+        "description": "Evaluate business models, competitive choices, evidence, strategic risks and due diligence before committing resources. One payment includes the exam and future renewals.",
+        "unitAmount": 1499,
+        "automaticTax": false
+      },
+      "requireConfiguredPrice": false,
+      "adminFormId": "business-strategy-certification-billing",
+      "adminPrefix": "business-strategy-certification",
+      "certificateKey": "businessStrategy",
+      "certificatePrefix": "RK-BSD-",
+      "progressCollection": "businessStrategyCertificationProgress",
+      "standaloneOrder": 17,
+      "navigation": [
+        {
+          "group": "Certifications",
+          "label": "Business Strategy and Due Diligence",
+          "order": 15,
+          "href": "https://learn.realknowledgeonline.com/certification/business-strategy/"
+        }
+      ],
+      "publicAnchor": "business-strategy",
+      "publicPath": "certifications.html#business-strategy",
+      "publicTitleId": "business-strategy-title",
+      "cardOrder": 15,
+      "actionLabel": "View Business Strategy and Due Diligence",
+      "contactFrom": "business-strategy-certification",
+      "contactBackLabel": "Back to Practical Business Strategy and Due Diligence Certification",
+      "adminTitle": "Business Strategy and Due Diligence",
+      "adminSaveLabel": "Save business strategy and due diligence certification pricing",
+      "companyInvoiceEligible": true,
+      "billingModel": "one-time",
+      "contactHref": "/certification/business-strategy/",
+      "contactAccountPrefill": true,
+      "helperLinks": [
+        {
+          "key": "businessStrategy",
+          "label": "Business Strategy and Due Diligence",
+          "target": "path"
+        }
+      ]
+    },
+    {
+      "id": "business-operations-certification",
+      "name": "Practical Operations and Project Management Certification",
+      "kind": "certification",
+      "focus": "professional",
+      "path": "/certification/business-operations/",
+      "businessAssignable": true,
+      "standaloneCheckout": true,
+      "offer": "businessOperationsCertification",
+      "grantKey": "businessOperationsCertification",
+      "grantLabel": "Practical Operations and Project Management Certification",
+      "accessCollection": "businessOperationsCertificationAccess",
+      "checkoutAttemptsCollection": "businessOperationsCertificationCheckoutAttempts",
+      "checkoutDefaults": {
+        "name": "Real Knowledge Practical Operations and Project Management Certification",
+        "description": "Read operational results, recognize bottlenecks, assess quality and supply risks, and oversee project scope, resources and changes. One payment includes the exam and future renewals.",
+        "unitAmount": 1499,
+        "automaticTax": false
+      },
+      "requireConfiguredPrice": false,
+      "adminFormId": "business-operations-certification-billing",
+      "adminPrefix": "business-operations-certification",
+      "certificateKey": "businessOperations",
+      "certificatePrefix": "RK-BOP-",
+      "progressCollection": "businessOperationsCertificationProgress",
+      "standaloneOrder": 18,
+      "navigation": [
+        {
+          "group": "Certifications",
+          "label": "Operations and Project Management",
+          "order": 16,
+          "href": "https://learn.realknowledgeonline.com/certification/business-operations/"
+        }
+      ],
+      "publicAnchor": "business-operations",
+      "publicPath": "certifications.html#business-operations",
+      "publicTitleId": "business-operations-title",
+      "cardOrder": 16,
+      "actionLabel": "View Operations and Project Management",
+      "contactFrom": "business-operations-certification",
+      "contactBackLabel": "Back to Practical Operations and Project Management Certification",
+      "adminTitle": "Operations and Project Management",
+      "adminSaveLabel": "Save operations and project management certification pricing",
+      "companyInvoiceEligible": true,
+      "billingModel": "one-time",
+      "contactHref": "/certification/business-operations/",
+      "contactAccountPrefill": true,
+      "helperLinks": [
+        {
+          "key": "businessOperations",
+          "label": "Operations and Project Management",
+          "target": "path"
+        }
+      ]
+    },
+    {
+      "id": "business-data-certification",
+      "name": "Practical Business Data and Technology Certification",
+      "kind": "certification",
+      "focus": "professional",
+      "path": "/certification/business-data/",
+      "businessAssignable": true,
+      "standaloneCheckout": true,
+      "offer": "businessDataCertification",
+      "grantKey": "businessDataCertification",
+      "grantLabel": "Practical Business Data and Technology Certification",
+      "accessCollection": "businessDataCertificationAccess",
+      "checkoutAttemptsCollection": "businessDataCertificationCheckoutAttempts",
+      "checkoutDefaults": {
+        "name": "Real Knowledge Practical Business Data and Technology Certification",
+        "description": "Interpret business data, evaluate measurement and uncertainty, and assess technology proposals, information risks and AI-assisted decisions. One payment includes the exam and future renewals.",
+        "unitAmount": 1499,
+        "automaticTax": false
+      },
+      "requireConfiguredPrice": false,
+      "adminFormId": "business-data-certification-billing",
+      "adminPrefix": "business-data-certification",
+      "certificateKey": "businessData",
+      "certificatePrefix": "RK-BDT-",
+      "progressCollection": "businessDataCertificationProgress",
+      "standaloneOrder": 19,
+      "navigation": [
+        {
+          "group": "Certifications",
+          "label": "Business Data and Technology",
+          "order": 17,
+          "href": "https://learn.realknowledgeonline.com/certification/business-data/"
+        }
+      ],
+      "publicAnchor": "business-data",
+      "publicPath": "certifications.html#business-data",
+      "publicTitleId": "business-data-title",
+      "cardOrder": 17,
+      "actionLabel": "View Business Data and Technology",
+      "contactFrom": "business-data-certification",
+      "contactBackLabel": "Back to Practical Business Data and Technology Certification",
+      "adminTitle": "Business Data and Technology",
+      "adminSaveLabel": "Save business data and technology certification pricing",
+      "companyInvoiceEligible": true,
+      "billingModel": "one-time",
+      "contactHref": "/certification/business-data/",
+      "contactAccountPrefill": true,
+      "helperLinks": [
+        {
+          "key": "businessData",
+          "label": "Business Data and Technology",
+          "target": "path"
+        }
+      ]
     }
   ]
 };
-const sourceHash = "649c115653ba6552bba2e23a9de7c00156ac7815245e292ed6c5efbd6f760746";
+const sourceHash = "5d2705e7d4912ab443a3abe31651b7d94fd246e8253ca5a4b97789e73424b88b";
 function deepFreeze(value) { if(value && typeof value === 'object' && !Object.isFrozen(value)) { Object.values(value).forEach(deepFreeze); Object.freeze(value); } return value; }
 const schemaVersion = definition.schemaVersion;
 const products = deepFreeze(definition.products);
