@@ -724,7 +724,18 @@ window.CRIMSON_PLAY = {
     }
   ],
   "duration": 10,
+  "video": {
+    "id": "WEBZhXX_ft0",
+    "publisher": "Breakthrough Basketball / Tim Schuring",
+    "cue": "Watch Schuring teach the curl and the screener opening back to the passer. The passer sets the screen in his drill. In our diagram, 5 sets it and 3 reads whether X5 follows the cutter or stays home.",
+    "start": 247,
+    "end": 399
+  },
   "sources": [
+    {
+      "title": "Breakthrough Basketball • Tim Schuring’s screen-away drill",
+      "url": "https://www.breakthroughbasketball.com/drills/3-screen-away"
+    },
     {
       "title": "Basketball for Coaches • 5-Out Motion",
       "url": "https://www.basketballforcoaches.com/5-out-motion-offense/"

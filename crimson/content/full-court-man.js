@@ -449,7 +449,19 @@ window.CRIMSON_PLAY = {
     }
   ],
   "duration": 10,
+  "video": {
+    "id": "mTkNmMqfTWs",
+    "publisher": "Breakthrough Basketball / Jim Huber",
+    "cue": "Watch the defender use their feet to turn the dribbler and sprint back in front if beaten. Huber starts one-on-one and adds teammates after midcourt. In our five-on-five, the receiver’s defender contains the ball on a pass ahead.",
+    "start": 441,
+    "end": 529,
+    "read": 0
+  },
   "sources": [
+    {
+      "title": "Breakthrough Basketball • Jim Huber’s full-court containment drill",
+      "url": "https://www.breakthroughbasketball.com/defense/7-best-drills#drill6"
+    },
     {
       "title": "Coach’s Clipboard • Full-court pressure",
       "url": "https://www.coachesclipboard.net/PressureDefense.html"
