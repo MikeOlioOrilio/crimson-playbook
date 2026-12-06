@@ -2,6 +2,7 @@
 const test = require('node:test'), assert = require('node:assert/strict');
 const fs = require('node:fs'), path = require('node:path'), vm = require('node:vm');
 const registry = require('../product-registry.js');
+const filters = require('../certification-filters.js');
 const {pageNames, renderPageHtml, syncPublicPages} = require('./product-ui.cjs');
 const root = path.resolve(__dirname, '..');
 const read = name => fs.readFileSync(path.join(root, name), 'utf8');
@@ -44,4 +45,38 @@ test('build rejects altered catalog metadata and keeps its browser asset revalid
   const headers = JSON.parse(read('firebase.json')).hosting.headers;
   assert(headers.some(entry => entry.source.includes('product-registry') && entry.headers.some(header => header.key === 'Cache-Control' && header.value === 'no-cache')));
   assert(read('scripts/build-hosting.cjs').includes("'product-registry.js'"));
+});
+
+test('topic filters cover every certificate, overlap subjects and retain meaningful search terms', () => {
+  const expected = registry.listProducts({kind: 'certification'}).map(product => product.id).sort();
+  assert.deepEqual(Object.keys(filters.courseTopics).sort(), expected);
+  for (const values of Object.values(filters.courseTopics)) {
+    assert(values.length > 0); assert.equal(new Set(values).size, values.length);
+    assert(values.every(value => value !== 'all' && Object.hasOwn(filters.topics, value)));
+  }
+  assert(filters.matches('managing-ai-certification', 'Managing a team', 'ai'));
+  assert(filters.matches('managing-ai-certification', 'Managing a team', 'management'));
+  assert(!filters.matches('personal-finance-certification', 'money', 'management'));
+  assert(filters.matches('workplace-information-protection-certification', 'Protect information', 'security', ' PII   privacy '));
+  assert(filters.matches('business-finance-certification', 'Financial oversight', 'management', 'ＭＢＡ quick ratio'));
+  assert(!filters.matches('business-finance-certification', 'Financial oversight', 'management', 'introductory geometry'));
+  assert(!filters.matches('business-finance-certification', 'Finance', 'unknown-topic'));
+  assert(Object.keys(filters.courseKeywords).every(id => expected.includes(id)));
+});
+
+test('MBA cards disclose preparation without changing product identity, and filters progressively enhance the full catalog', () => {
+  const html = read('certifications.html');
+  for (const subject of ['finance', 'marketing', 'leadership', 'strategy', 'operations', 'data']) {
+    const id = 'business-' + subject;
+    const card = html.match(new RegExp('<article class="certification-choice" id="' + id + '"[\\s\\S]*?<\\/article>'))?.[0];
+    assert(card, id); assert(card.includes('MBA KNOWLEDGE REFRESHER')); assert(card.includes('Refresh prior MBA or equivalent business knowledge'));
+    assert(card.includes('<strong>Before starting:</strong> You should already be comfortable with'));
+    assert(!/<article[^>]*\bhidden\b/.test(card), 'The complete catalog remains visible without JavaScript.');
+  }
+  assert(html.includes('These are advanced refreshers, not introductory courses.'));
+  assert(html.includes('An MBA is not required'));
+  assert(html.includes('do not award an MBA, university credit or a professional license'));
+  assert(html.includes('id="certification-filters" aria-labelledby="certification-filter-title" hidden'));
+  for (const topic of Object.keys(filters.topics)) assert(html.includes('data-certification-topic="' + topic + '"'));
+  assert(read('scripts/build-hosting.cjs').includes("'certification-filters.js'"));
 });

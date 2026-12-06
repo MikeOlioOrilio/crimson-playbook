@@ -1,16 +1,44 @@
-REAL KNOWLEDGE LLC — BUSINESS AND INDIVIDUAL AI TRAINING
+REAL KNOWLEDGE LLC — PUBLIC SITE
 
-Open index.html for individual training or business.html for the business
-offering. Keep both pages, styles.css, app.js, and the assets folder together.
-The site uses optional Google Fonts with system-font fallbacks.
+index.html is the main landing page. business.html describes company knowledge
+Q&A, custom certifications, employee learning, and consultation. individuals.html
+describes personal certifications, AI practice files, beginner orientation and
+local setup help. certifications.html lists the standard certifications.
+
+The certification catalog keeps Individual Focus and Professional Focus groups.
+Topic buttons and search progressively filter the existing cards. With JavaScript
+disabled, the complete catalog remains available. Filters do not grant access or
+change prices, product identities, routes or certificate validity.
+
+Six Practical Business Refreshers were created to refresh MBA knowledge and
+introduce current concepts as those business fields evolve. They assume prior
+subject knowledge from business study or practical experience. The public cards
+state subject-specific preparation. An MBA is not required; these independent
+certifications do not award an MBA, university credit or a professional license.
+
+The canonical product registry is generated from the learner repository. Public
+editorial descriptions remain in these HTML files; scripts/product-ui.cjs checks
+menu destinations, certificate identity and complete product coverage. A new
+certificate also needs topic metadata in certification-filters.js.
+
+Checks and build:
+  node --test scripts/product-ui.test.cjs
+  node scripts/build-hosting.cjs
+
+The build creates dist, including the existing access-controlled /crimson team
+site. A push to main runs .github/workflows/deploy-firebase-hosting.yml and
+publishes the public Firebase Hosting site in project crimson-playbook. The
+separate learner application is hosted in real-knowledge-learner. GitHub stores
+source and runs deployment; the running public pages are served by Firebase.
+
+Courses, account access, purchases, private company documents and administrative
+pricing are handled by the learner application. Public prices and purchase
+availability must match its live controls. The displayed launch date does not
+automatically enable real payments.
+
+The public site uses optional Google Fonts with system-font fallbacks. Local AI
+learning planners keep their sample selections in the browser. Contact requests
+use the learner site's protected contact form; no contact is sent by the planner.
 
 Founder: Michael Heaton, M.B.A
 Copyright: (c) 2026 Real Knowledge LLC
-
-The business page retains the three levels of AI integration.
-The individual page offers personal examples, one-to-one training, small-group
-workshops, and a personal learning-path planner. Both planners run locally;
-no inquiry or personal information is submitted. Contact and booking details
-have not yet been added.
-
-The hosted preview retains its existing private access setting.
