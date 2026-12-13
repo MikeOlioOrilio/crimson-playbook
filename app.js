@@ -1,21 +1,4 @@
 'use strict';
-if (document.querySelector('[data-company-document-price]')) {
-  void fetch('https://learn.realknowledgeonline.com/api/company-documents', {
-    method: 'POST', credentials: 'omit', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({action: 'catalog'})
-  }).then(response => response.ok ? response.json() : null).then(result => {
-    const catalog = result?.catalog;
-    const starter = catalog?.plans?.find(plan => plan.tier === 'small');
-    if (!Number.isSafeInteger(starter?.monthlyCents) || !Number.isSafeInteger(catalog?.fees?.certification) ||
-        !Number.isSafeInteger(catalog?.fees?.qa)) return;
-    const price = amount => new Intl.NumberFormat('en-US', {style: 'currency', currency: 'USD', maximumFractionDigits: 2}).format(amount / 100);
-    for (const target of document.querySelectorAll('[data-company-document-price]')) {
-      const certification = target.dataset.companyDocumentPrice === 'certification';
-      target.textContent = price(certification ? catalog.fees.certification : catalog.fees.qa) +
-        ' one-time document setup, plus company plans from ' + price(starter.monthlyCents) + '/month for up to ' + starter.includedSeats +
-        ' employees. ' + (certification ? 'Includes up to 15 assessment questions. ' : 'Includes a shared company question allowance. ') + 'Prices before tax.';
-    }
-  }).catch(() => {});
-}
 const businessRoles = [
   {name:'Operations',label:'THE OPERATIONS TEAM',title:'Turn “there has to be\na better way” into one.',description:'Bring the steps, the bottlenecks, and the exceptions. Learn to map a process, challenge the busywork, and prototype something your team can actually use.',list:['Build a searchable troubleshooting guide','Turn a procedure into a visual job aid','Prototype a checklist, calculator, or internal tool'],takeaway:'Your knowledge of the work is the starting point.',input:'“Here’s how receiving works, where we lose time, and the exceptions we need to protect.”',type:'A WORKING FIRST VERSION',output:'Receiving, rethought.',items:['A clearer process map','An exception checklist','A prototype receiving tool'],exercise:'Map a receiving or handoff process and prototype a clearer job aid.',check:'Test the normal path and at least two exceptions with someone who performs the work.'},
   {name:'People & training',label:'THE PEOPLE & TRAINING TEAM',title:'Turn expertise into\nsomething others can learn.',description:'Capture the knowledge experienced people carry. Learn to shape it into useful instruction, practice activities, and assessments that help others build capability.',list:['Develop onboarding and role-specific learning paths','Create scripts, visual guides, and training materials','Build scenario-based quizzes and observation checklists'],takeaway:'Make critical knowledge easier to understand and check.',input:'“Here’s our procedure, a veteran employee’s notes, and the mistakes new starters often make.”',type:'A LEARNING EXPERIENCE',output:'Know it. Practice it. Show it.',items:['A step-by-step training guide','A demonstration video script','A knowledge check and skills checklist'],exercise:'Turn one approved procedure into a lesson, practice activity, and knowledge check.',check:'Have a subject-matter expert review accuracy, then test comprehension with a learner.'},

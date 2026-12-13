@@ -8,7 +8,7 @@ const {createHash} = require('node:crypto');
 const registry = require('../product-registry.js');
 const catalogHash = createHash('sha256').update(JSON.stringify({schemaVersion: registry.schemaVersion, products: registry.products})).digest('hex');
 if (catalogHash !== registry.sourceHash) throw new Error('Product registry integrity check failed. Regenerate from the canonical learner catalog.');
-const pageNames = ['index.html', 'business.html', 'individuals.html', 'certifications.html', 'privacy.html'];
+const pageNames = ['index.html', 'business.html', 'individuals.html', 'certifications.html', 'documents.html', 'privacy.html'];
 const groupNames = ['For businesses', 'For individuals', 'Certifications'];
 const escape = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 const certificates = () => registry.listProducts({kind: 'certification'}).sort((a, b) => a.cardOrder - b.cardOrder);

@@ -4,6 +4,8 @@ index.html is the main landing page. business.html describes company knowledge
 Q&A, custom certifications, employee learning, and consultation. individuals.html
 describes personal certifications, AI practice files, beginner orientation and
 local setup help. certifications.html lists the standard certifications.
+documents.html introduces the company document workspace, Company Knowledge
+Q&A, and custom company certifications, with links to setup and examples.
 
 The certification catalog keeps Individual Focus and Professional Focus groups.
 Topic buttons and search progressively filter the existing cards. With JavaScript

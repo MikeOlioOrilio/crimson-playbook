@@ -80,3 +80,26 @@ test('MBA cards disclose preparation without changing product identity, and filt
   for (const topic of Object.keys(filters.topics)) assert(html.includes('data-certification-topic="' + topic + '"'));
   assert(read('scripts/build-hosting.cjs').includes("'certification-filters.js'"));
 });
+
+test('certifications lead into search and the Documents page connects both services in both menus', () => {
+  const certifications = read('certifications.html');
+  assert.match(certifications, /<p>Build practical business judgment[\s\S]*?<\/p>\s*<\/section>\s*<section class="wrap certification-filters"/);
+  assert(certifications.indexOf('class="wrap certificate-verification"') > certifications.indexOf('id="certification-catalog"'));
+  const documents = read('documents.html');
+  assert(documents.includes('rel="canonical" href="https://realknowledgeonline.com/documents.html"'));
+  assert(documents.includes('href="https://learn.realknowledgeonline.com/business/document-services/#documents"'));
+  assert(documents.includes('src="company-document-pricing.js'));
+  for (const product of ['employee-resources', 'private-certification']) {
+    assert(documents.includes('href="https://learn.realknowledgeonline.com/business/register/?product=' + product + '"'));
+  }
+  for (const demo of ['employee-resources', 'certification']) {
+    assert(documents.includes('href="https://learn.realknowledgeonline.com/examples/' + demo + '/"'));
+  }
+  for (const page of pageNames) {
+    const html = read(page);
+    const navOrder = /<a href="certifications\.html"(?: aria-current="page")?>Certifications<\/a>\s*<a href="documents\.html"(?: aria-current="page")?>Documents<\/a>\s*<details class="products">/g;
+    assert.equal([...html.matchAll(navOrder)].length, 2, page);
+    assert.equal([...html.matchAll(/href="documents\.html" aria-current="page"/g)].length, page === 'documents.html' ? 2 : 0, page);
+  }
+  assert(read('scripts/build-hosting.cjs').includes("'documents.html'"));
+});

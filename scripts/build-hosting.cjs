@@ -40,8 +40,8 @@ try {
   execFileSync(process.execPath, [join(crimsonSource, 'build.cjs')], {stdio: 'inherit'});
 
   for (const path of [
-    'index.html', 'individuals.html', 'business.html', 'certifications.html', 'privacy.html',
-    'loading-status.js', 'loading-status.css', 'app.js', 'navigation.js', 'product-registry.js', 'account-navigation.js', 'certification-review-dates.js', 'certification-filters.js', 'styles.css', 'public-chat.js', 'public-chat.css', 'assets/logo.jpg',
+    'index.html', 'individuals.html', 'business.html', 'certifications.html', 'documents.html', 'privacy.html',
+    'loading-status.js', 'loading-status.css', 'app.js', 'navigation.js', 'product-registry.js', 'account-navigation.js', 'certification-review-dates.js', 'certification-filters.js', 'company-document-pricing.js', 'styles.css', 'public-chat.js', 'public-chat.css', 'assets/logo.jpg',
     'admin/index.html', 'admin/instructor-guide.html', 'admin/admin.css', 'admin/admin.js',
     'admin/deployment.js', 'admin/firebase.js', 'admin/firebase-config.js'
   ]) {
