@@ -1,0 +1,230 @@
+'use strict';
+
+(() => {
+  const apiOrigin = 'https://learn.realknowledgeonline.com';
+  const firstParty = new Set([apiOrigin, 'https://realknowledgeonline.com', 'https://www.realknowledgeonline.com']);
+  const fileOrigins = new Set([...firstParty, 'https://storage.googleapis.com', 'https://firebasestorage.googleapis.com']);
+  const currency = new Intl.NumberFormat('en-US', {style:'currency', currency:'USD'});
+  const idPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
+  function trustedUrl(source, allowed) {
+    if (typeof source !== 'string' || !source.trim()) return '';
+    try {
+      const url = new URL(source, apiOrigin);
+      return allowed.has(url.origin) && !url.username && !url.password ? url.href : '';
+    } catch {
+      return '';
+    }
+  }
+
+  function normalizeItem(item) {
+    if (!item || typeof item.id !== 'string' || item.id.length > 100 || !idPattern.test(item.id) ||
+        typeof item.name !== 'string' || !item.name.trim() || typeof item.maker !== 'string' || !item.maker.trim() ||
+        typeof item.category !== 'string' || !item.category.trim() ||
+        !Number.isSafeInteger(item.priceCents) || item.priceCents < 0) return null;
+    const readable = value => typeof value === 'string' ? value.trim() : '';
+    const description = readable(item.description);
+    const firstParagraph = description.split(/\n\s*\n/, 1)[0];
+    const summary = readable(item.summary) || (firstParagraph.length > 155 ? firstParagraph.slice(0, 152).trimEnd() + '…' : firstParagraph);
+    const screenshots = (Array.isArray(item.screenshots) ? item.screenshots : []).slice(0,3).flatMap((entry,index) => {
+      const url = trustedUrl(entry?.url, fileOrigins);
+      if (!url) return [];
+      return [{url, alt: readable(entry.alt) || item.name + ' screenshot ' + (index + 1)}];
+    });
+    return {
+      id:item.id, name:item.name.trim(), maker:item.maker.trim(), category:item.category.trim(), description, summary, screenshots,
+      priceCents:item.priceCents, free:item.free === true && item.priceCents === 0,
+      version:readable(item.version), platform:readable(item.platform),
+      downloadUrl:trustedUrl(item.downloadUrl,fileOrigins), checkoutUrl:trustedUrl(item.checkoutUrl,firstParty),
+      downloadName:readable(item.downloadName),
+      downloadBytes:Number.isSafeInteger(item.downloadBytes) && item.downloadBytes > 0 ? item.downloadBytes : 0,
+      sha256:typeof item.sha256 === 'string' && /^[a-f0-9]{64}$/i.test(item.sha256) ? item.sha256.toLowerCase() : '',
+    };
+  }
+
+  function actionFor(item, enabled) {
+    if (item.free) return item.downloadUrl ?
+      {label:'Download free',url:item.downloadUrl} : {label:'Download unavailable',url:''};
+    if (item.priceCents > 0 && enabled === true && item.checkoutUrl) return {label:'Purchase',url:item.checkoutUrl};
+    return {label:'Purchasing unavailable',url:''};
+  }
+
+  if (typeof module === 'object' && module.exports) {
+    module.exports = {normalizeItem, actionFor};
+    return;
+  }
+
+  const get = id => document.getElementById(id);
+  function node(tag, text, className) {
+    const element = document.createElement(tag);
+    if (text) element.textContent = text;
+    if (className) element.className = className;
+    return element;
+  }
+  function link(label, url, className) {
+    const anchor = node('a', label, className);
+    anchor.href = url;
+    return anchor;
+  }
+  function screenshot(item, preview = false) {
+    const img = node('img');
+    img.src = item.url;
+    img.alt = preview ? '' : item.alt;
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    return img;
+  }
+  function priceLabel(item) {
+    return item.free ? 'Free' : item.priceCents > 0 ? currency.format(item.priceCents / 100) : 'Unavailable';
+  }
+  function categoryLabel(item) {
+    return node('span', item.category, 'software-category-label');
+  }
+
+  const status = get('software-status');
+  const retry = get('software-retry');
+  const catalog = get('software-catalog');
+  const items = get('software-items');
+  const categories = get('software-category');
+  const categoryFilter = get('software-filter');
+  const intro = get('software-intro');
+  const detail = get('software-detail');
+  const requestedId = new URLSearchParams(location.search).get('id');
+
+  function announce(message, loading = false) {
+    status.textContent = message;
+    status.hidden = !message;
+    status.dataset.rkLoading = String(loading);
+  }
+  function card(item) {
+    const card = node('li', '', 'software-card');
+    const anchor = link('', 'software.html?id=' + encodeURIComponent(item.id), 'software-card-link');
+    anchor.setAttribute('aria-label', item.name + ' · ' + item.maker + ' · ' + priceLabel(item));
+    if (item.screenshots.length) {
+      const media = node('div', '', 'software-card-media');
+      media.append(screenshot(item.screenshots[0], true));
+      anchor.append(media);
+    }
+    const content = node('div', '', 'software-card-content');
+    content.append(categoryLabel(item), node('h2', item.name), node('p', item.maker, 'software-maker'));
+    if (item.summary) content.append(node('p', item.summary, 'software-card-summary'));
+    const bottom = node('div', '', 'software-card-bottom');
+    bottom.append(node('strong', priceLabel(item), 'software-price'), node('span','View details →','software-card-details'));
+    content.append(bottom);
+    anchor.append(content);
+    card.append(anchor);
+    return card;
+  }
+  function renderCatalog(list) {
+    if (!list.length) {
+      announce('No software is currently listed.');
+      return;
+    }
+    const options = [...new Set(list.map(item => item.category))].sort((a,b) => a.localeCompare(b));
+    const all = node('option', 'All categories');
+    all.value = '';
+    categories.replaceChildren(all, ...options.map(category => {
+      const option = node('option', category);
+      option.value = category;
+      return option;
+    }));
+    categoryFilter.hidden = options.length < 2;
+    function update() {
+      const visible = categories.value ? list.filter(item => item.category === categories.value) : list;
+      items.replaceChildren(...visible.map(card));
+    }
+    categories.onchange = update;
+    update();
+    catalog.hidden = false;
+    announce('');
+  }
+  function renderDetail(item, enabled) {
+    intro.hidden = true;
+    document.title = item.name + ' | Software | Real Knowledge LLC';
+    const back = link('← All software','software.html','text-link software-back');
+    const heading = node('header', '', 'software-item-header');
+    heading.append(categoryLabel(item), node('h1', item.name), node('p', item.maker, 'software-maker'));
+    const body = node('div', '', 'software-item-body');
+    const description = node('div', '', 'software-description');
+    if (item.description || item.summary) {
+      for (const paragraph of (item.description || item.summary).split(/\n\s*\n/)) {
+        if (paragraph.trim()) description.append(node('p',paragraph.trim()));
+      }
+    }
+    const aside = node('aside', '', 'software-release');
+    aside.setAttribute('aria-label', 'Price and download');
+    const data = node('dl', '', 'software-release-data');
+    const facts = [['Version',item.version],['Platform',item.platform]];
+    for (const [label,value] of facts) {
+      if (value) data.append(node('dt',label),node('dd',value));
+    }
+    if (data.childNodes.length) aside.append(data);
+    aside.append(node('p',priceLabel(item),'software-price'));
+    const action = actionFor(item, enabled);
+    if (action.url) aside.append(link(action.label,action.url,'button primary'));
+    else aside.append(node('p',action.label,'software-unavailable'));
+    if (item.priceCents > 0) {
+      aside.append(link('Find your purchased download',apiOrigin+'/software/?id='+encodeURIComponent(item.id),'text-link software-owned-link'));
+    }
+    if (item.free && action.url && item.downloadName) {
+      const size = item.downloadBytes ? ' · ' + new Intl.NumberFormat('en-US',{maximumFractionDigits:1}).format(item.downloadBytes / (1024*1024)) + ' MiB' : '';
+      aside.append(node('p',item.downloadName+size,'software-file'));
+    }
+    if (item.free && action.url && item.sha256) {
+      const verify = node('details','','software-checksum');
+      verify.append(node('summary','Download checksum'),node('code',item.sha256));
+      aside.append(verify);
+    }
+    body.append(description, aside);
+    detail.append(back, heading, body);
+    if (item.screenshots.length) {
+      const gallery = node('section','','software-gallery');
+      gallery.setAttribute('aria-labelledby','software-screenshots');
+      const title = node('h2','Screenshots');
+      title.id = 'software-screenshots';
+      const grid = node('ul','','software-gallery-grid');
+      for (const shot of item.screenshots) {
+        const li = node('li');
+        const open = link('',shot.url,'software-screenshot-link');
+        open.setAttribute('aria-label', 'View screenshot: ' + shot.alt);
+        open.append(screenshot(shot));
+        li.append(open);
+        grid.append(li);
+      }
+      gallery.append(title,grid);
+      detail.append(gallery);
+    }
+    detail.hidden = false;
+    announce('');
+  }
+
+  async function load() {
+    status.hidden = false;
+    retry.hidden = true;
+    catalog.hidden = true;
+    detail.hidden = true;
+    intro.hidden = false;
+    detail.replaceChildren();
+    announce('Loading software…',true);
+    try {
+      const response = await fetch(apiOrigin+'/api/software-catalog',{
+        headers:{Accept:'application/json'},signal:AbortSignal.timeout(15000),
+      });
+      if (!response.ok) throw new Error('Catalog response unavailable');
+      const payload = await response.json();
+      if (!Array.isArray(payload.items)) throw new Error('Catalog unavailable');
+      const list = payload.items.map(normalizeItem).filter(Boolean);
+      if (requestedId === null) return renderCatalog(list);
+      const item = list.find(entry => entry.id === requestedId);
+      if (item) return renderDetail(item, payload.purchasingEnabled);
+      announce('This program is not currently listed.');
+      detail.append(link('← All software','software.html','text-link software-back'));
+      detail.hidden = false;
+    } catch {
+      announce('The software catalog could not load. Please try again.');
+      retry.hidden = false;
+    }
+  }
+  retry.addEventListener('click', load);
+  load();
+})();

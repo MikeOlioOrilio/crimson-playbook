@@ -5,10 +5,11 @@
     "ignore": ["**/.*", "**/node_modules/**"],
     "headers": [
       {"source": "/", "headers": [{"key": "Cache-Control", "value": "no-cache"}]},
-      {"source": "/{index,business,individuals,certifications,documents,privacy}.html", "headers": [{"key": "Cache-Control", "value": "no-cache"}]},
+      {"source": "/{index,business,individuals,certifications,documents,software,privacy}.html", "headers": [{"key": "Cache-Control", "value": "no-cache"}]},
       {"source": "/{account-navigation,navigation,product-registry,certification-review-dates,certification-filters}.js", "headers": [{"key": "Cache-Control", "value": "no-cache"}]},
       {"source": "/styles.css", "headers": [{"key": "Cache-Control", "value": "no-cache"}]},
       {"source": "/public-chat.{js,css}", "headers": [{"key": "Cache-Control", "value": "no-cache"}]},
+      {"source": "/software-catalog.{js,css}", "headers": [{"key": "Cache-Control", "value": "no-cache"}]},
       {"source": "/crimson/defensive-stance-builder{,/index.html,/}", "headers": [{"key": "Cache-Control", "value": "no-cache"}]},
       {"source": "/crimson/{baseline-screen-slip,closeout-contain,dribble-at-backdoor,five-out,full-court-man,gap-help-recover,hit-find-get,laker-drill,screen-away,wing-movement}{,/index.html,/}", "headers": [{"key": "Cache-Control", "value": "no-cache"}]},
       {"source": "/crimson{,/index.html,/}", "headers": [{"key": "Cache-Control", "value": "no-cache"}]},

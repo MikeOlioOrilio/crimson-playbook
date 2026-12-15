@@ -1,0 +1,174 @@
+.software-main {
+  padding-block: clamp(52px,7vw,104px) clamp(70px,9vw,128px);
+  min-block-size: 60vh;
+}
+
+.software-intro, .software-item-header { margin-block-end: 38px; }
+.software-intro h1, .software-item-header h1 {
+  font-family: var(--serif);
+  font-size: clamp(50px,7.5vw,108px);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -.035em;
+}
+.software-intro > p, .software-status {
+  color: #bfc9c2;
+  font-size: 16px;
+  line-height: 1.7;
+  margin-block-start: 14px;
+}
+.software-status + .button { margin-block-start: 14px; }
+.software-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-block-end: 20px;
+  font-size: 14px;
+}
+.software-filter select {
+  font: inherit;
+  color: #eef2ee;
+  color-scheme: dark;
+  background: #1b2420;
+  border: 1px solid #7a9282;
+  border-radius: 4px;
+  padding: 9px 12px;
+}
+.software-grid, .software-gallery-grid {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(auto-fill,minmax(min(100%,300px),1fr));
+}
+.software-card {
+  border: 1px solid #d0e4d733;
+  border-radius: 6px;
+  background: linear-gradient(145deg,#24342c 0,#18201c 55%,#161b18 100%);
+  transition: border-color .18s, background-color .18s;
+}
+.software-card:hover, .software-card:focus-within { border-color: #95b4a0; }
+.software-card-link { display: flex; flex-direction: column; height: 100%; border-radius: 6px; }
+.software-card-media {
+  aspect-ratio: 16/9;
+  overflow: hidden;
+  border-radius: 5px 5px 0 0;
+  background: #111814;
+  border-bottom: 1px solid #d0e4d726;
+}
+.software-card-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.software-card-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(20px,2.5vw,30px);
+}
+.software-category-label {
+  display: inline-block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  color: #c5dfce;
+  padding: 5px 10px;
+  border: 1px solid #a8c9b650;
+  background: #a0c7aa10;
+  border-radius: 3px;
+  font-size: 12px;
+  line-height: 1.35;
+}
+.software-card h2 {
+  font-size: clamp(27px,3.1vw,40px);
+  font-weight: 500;
+  letter-spacing: -.035em;
+  line-height: 1.08;
+  margin-block: 14px 6px;
+}
+.software-maker, .software-card-summary {
+  color: #b8c6be;
+  line-height: 1.6;
+  font-size: 14px;
+}
+.software-card-summary { margin-block: 14px 18px; }
+.software-card-bottom {
+  width: 100%;
+  margin-block-start: auto;
+  padding-block-start: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.software-price { color: #eff5f0; font-size: 19px; font-weight: 650; }
+.software-card-details { color: #d0e5d7; font-size: 13px; }
+.software-card a:focus-visible, .software-main .button:focus-visible,
+.software-back:focus-visible, .software-screenshot-link:focus-visible, .software-filter select:focus-visible {
+  outline: 2px solid #b6dfc5;
+  outline-offset: 4px;
+}
+.software-back { display: inline-flex; margin-block-end: 23px; }
+.software-item-header h1 {
+  font-size: clamp(47px,7vw,84px);
+  margin-block: 16px 8px;
+}
+.software-item-header .software-maker { font-size: 17px; }
+.software-item-body {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(260px,360px);
+  align-items: start;
+  gap: clamp(24px,5vw,68px);
+}
+.software-description p {
+  color: #cad3ce;
+  font-size: 16px;
+  line-height: 1.75;
+  max-width: 62ch;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.software-description p + p { margin-block-start: 16px; }
+.software-release {
+  border: 1px solid #d0e4d740;
+  border-radius: 6px;
+  background: linear-gradient(130deg,#25352d,#1a211d);
+  padding: 23px;
+}
+.software-release-data {
+  display: grid;
+  grid-template-columns: auto minmax(0,1fr);
+  gap: 9px 15px;
+  margin: 0 0 16px;
+  font-size: 14px;
+  color: #c7d4cd;
+}
+.software-release-data dd { margin: 0; overflow-wrap: anywhere; }
+.software-release-data dt { color: #9fb4a7; }
+.software-release .button, .software-unavailable, .software-checksum { margin-block-start: 12px; }
+.software-owned-link { display: flex; margin-block-start: 14px; }
+.software-unavailable, .software-file, .software-checksum { color: #c4d2c9; font-size: 13px; }
+.software-file { margin-block-start: 11px; overflow-wrap: anywhere; }
+.software-checksum summary { cursor: pointer; }
+.software-checksum code { display: block; margin-block-start: 8px; overflow-wrap: anywhere; }
+.software-gallery { margin-block-start: 50px; }
+.software-gallery h2 { font-size: 26px; font-weight: 500; margin-block-end: 15px; }
+.software-screenshot-link {
+  display: block;
+  border: 1px solid #d0e4d740;
+  border-radius: 6px;
+  background: #161d19;
+  overflow: hidden;
+}
+.software-screenshot-link img { display: block; width: 100%; height: auto; }
+.software-main [hidden] { display: none !important; }
+
+@media(max-width:650px) {
+  .software-item-body { grid-template-columns: minmax(0,1fr); }
+  .software-release { max-width: 440px; }
+}

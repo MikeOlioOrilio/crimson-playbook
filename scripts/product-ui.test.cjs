@@ -3,6 +3,7 @@ const test = require('node:test'), assert = require('node:assert/strict');
 const fs = require('node:fs'), path = require('node:path'), vm = require('node:vm');
 const registry = require('../product-registry.js');
 const filters = require('../certification-filters.js');
+const {normalizeItem, actionFor} = require('../software-catalog.js');
 const {pageNames, renderPageHtml, syncPublicPages} = require('./product-ui.cjs');
 const root = path.resolve(__dirname, '..');
 const read = name => fs.readFileSync(path.join(root, name), 'utf8');
@@ -97,9 +98,33 @@ test('certifications lead into search and the Documents page connects both servi
   }
   for (const page of pageNames) {
     const html = read(page);
-    const navOrder = /<a href="certifications\.html"(?: aria-current="page")?>Certifications<\/a>\s*<a href="documents\.html"(?: aria-current="page")?>Documents<\/a>\s*<details class="products">/g;
+    const navOrder = /<a href="certifications\.html"(?: aria-current="page")?>Certifications<\/a>\s*<a href="documents\.html"(?: aria-current="page")?>Documents<\/a>\s*<a href="software\.html"(?: aria-current="page")?>Software<\/a>\s*<details class="products">/g;
     assert.equal([...html.matchAll(navOrder)].length, 2, page);
     assert.equal([...html.matchAll(/href="documents\.html" aria-current="page"/g)].length, page === 'documents.html' ? 2 : 0, page);
+    assert.equal([...html.matchAll(/href="software\.html" aria-current="page"/g)].length, page === 'software.html' ? 2 : 0, page);
   }
   assert(read('scripts/build-hosting.cjs').includes("'documents.html'"));
+});
+
+test('software catalog preserves ordered screenshots, permits explicitly free downloads, and disables paid purchases at launch', () => {
+  const release = normalizeItem({
+    id: 'photo-app', name: 'Photo App', maker: 'Real Knowledge LLC', category: 'Media organization',
+    free: true, priceCents: 0, downloadUrl: '/api/software-download?id=photo-app',
+    screenshots: [1,2,3,4].map(index => ({
+      url:'https://learn.realknowledgeonline.com/shot-'+index+'.png', alt:'Shot '+index,
+    })),
+  });
+  assert.deepEqual(release.screenshots.map(shot => shot.alt), ['Shot 1','Shot 2','Shot 3']);
+  assert.deepEqual(actionFor(release,false),{
+    label:'Download free',url:'https://learn.realknowledgeonline.com/api/software-download?id=photo-app',
+  });
+  const paid = normalizeItem({...release,priceCents:2500,checkoutUrl:'/software/?id=photo-app'});
+  assert.equal(paid.free,false);
+  assert.equal(actionFor(paid,false).url,'');
+  assert.equal(actionFor(paid,true).url,'https://learn.realknowledgeonline.com/software/?id=photo-app');
+  assert.equal(normalizeItem({...release,downloadUrl:'javascript:alert(1)'}).downloadUrl,'');
+  assert.equal(normalizeItem({...release,checkoutUrl:'https://third-party.invalid/'}).checkoutUrl,'');
+  for (const name of ['software.html','software-catalog.js','software-catalog.css']) {
+    assert(read('scripts/build-hosting.cjs').includes("'" + name + "'"));
+  }
 });
