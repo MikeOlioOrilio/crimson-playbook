@@ -106,7 +106,17 @@ test('certifications lead into search and the Documents page connects both servi
   assert(read('scripts/build-hosting.cjs').includes("'documents.html'"));
 });
 
-test('software catalog preserves ordered screenshots, permits explicitly free downloads, and disables paid purchases at launch', () => {
+test('public product pages defer purchasing to the learner site without a dated launch hold', () => {
+  for (const page of pageNames) {
+    assert.doesNotMatch(read(page), /launch-notice|Available December 16th|Purchases are currently unavailable/i, page);
+  }
+  const individuals = read('individuals.html');
+  const invite = individuals.match(/<div class="phase-two-invite">([\s\S]*?)<\/div>/)?.[1];
+  assert(invite.includes('<a class="button primary" href="https://learn.realknowledgeonline.com/training/phase-2/"'));
+  assert(!invite.includes('disabled'));
+});
+
+test('software catalog preserves ordered screenshots, permits explicitly free downloads, and gates paid purchases on checkout availability', () => {
   const release = normalizeItem({
     id: 'photo-app', name: 'Photo App', maker: 'Real Knowledge LLC', category: 'Media organization',
     free: true, priceCents: 0, downloadUrl: '/api/software-download?id=photo-app',

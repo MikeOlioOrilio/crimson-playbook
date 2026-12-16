@@ -35,8 +35,8 @@ source and runs deployment; the running public pages are served by Firebase.
 
 Courses, account access, purchases, private company documents and administrative
 pricing are handled by the learner application. Public prices and purchase
-availability must match its live controls. The displayed launch date does not
-automatically enable real payments.
+availability must match its live controls. Link to the learner product page
+for current prices and checkout. The public site cannot enable real payments.
 
 The public site uses optional Google Fonts with system-font fallbacks. Local AI
 learning planners keep their sample selections in the browser. Contact requests
