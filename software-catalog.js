@@ -161,7 +161,11 @@
     if (data.childNodes.length) aside.append(data);
     aside.append(node('p',priceLabel(item),'software-price'));
     const action = actionFor(item, enabled);
-    if (action.url) aside.append(link(action.label,action.url,'button primary'));
+    if (action.url) {
+      const button = link(action.label,action.url,'button primary');
+      if (!item.free) button.addEventListener('click', () => window.rkMarketing?.signal('clicks'));
+      aside.append(button);
+    }
     else aside.append(node('p',action.label,'software-unavailable'));
     if (item.priceCents > 0) {
       aside.append(link('Find your purchased download',apiOrigin+'/software/?id='+encodeURIComponent(item.id),'text-link software-owned-link'));
@@ -195,6 +199,7 @@
       detail.append(gallery);
     }
     detail.hidden = false;
+    window.rkMarketing?.signal('products');
     announce('');
   }
 

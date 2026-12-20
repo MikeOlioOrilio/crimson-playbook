@@ -95,6 +95,7 @@
       const group = target?.closest('.certification-focus-group');
       if (!card && !group) return;
       if (target.hidden || card?.hidden || group?.hidden) clear();
+      if (card) window.rkMarketing?.signal('products');
       window.requestAnimationFrame(() => {
         target.scrollIntoView({block: 'start', behavior: 'instant'});
       });
