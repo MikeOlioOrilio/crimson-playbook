@@ -6,6 +6,8 @@
   const ENDPOINT = 'https://learn.realknowledgeonline.com/api/public-site-chat';
   const ALLOWED_LINK_HOSTS = new Set(['realknowledgeonline.com', 'www.realknowledgeonline.com', 'learn.realknowledgeonline.com']);
   const MAX_QUESTION_LENGTH = 1200;
+  // Send only a fixed product hint, never the page URL or other parameters.
+  const onKinfolio = location.pathname === '/software.html' && new URLSearchParams(location.search).get('id') === 'kinfolio';
   const REQUEST_TIMEOUT_MS = 60000;
   const conversation = [];
   let busy = false;
@@ -127,9 +129,16 @@
   function resetConversation() {
     conversation.length = 0;
     log.replaceChildren();
-    const welcome = message('assistant', 'Ask about our training, certifications, company document services, or how to get started.');
+    const welcome = message('assistant', onKinfolio
+      ? 'Ask how to use Kinfolio, from your first scan to a family album. You can describe what you want to do without sharing personal photos or names.'
+      : 'Ask about our training, certifications, software, company document services, or how to get started.');
     const suggestions = element('div', 'rk-guide-suggestions');
-    const questions = [
+    const questions = onKinfolio ? [
+      ['Install Kinfolio', 'How do I download and install Kinfolio on my PC?'],
+      ['Scan my photos', 'How do I scan my first folder and name faces in Kinfolio?'],
+      ['Find people together', 'How do I find photos with two specific people together in Kinfolio?'],
+      ['Keep names with photos', 'How can I save names in copies of my photos without changing my originals in Kinfolio?']
+    ] : [
       ['Prices & subscriptions', 'How do pricing and subscriptions work?'],
       ['Certification renewals', 'How do certification purchases and renewals work?'],
       ['Where to start', 'How do I choose where to start?'],
@@ -217,7 +226,7 @@
         mode: 'cors',
         credentials: 'omit',
         headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify({question, history}),
+        body: JSON.stringify({question, history, ...(onKinfolio ? {page: 'kinfolio'} : {})}),
         signal: controller.signal
       });
       const payload = await response.json().catch(() => ({}));
