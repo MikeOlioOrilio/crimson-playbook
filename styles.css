@@ -149,14 +149,19 @@
 .product-links {max-height:calc(100dvh - 94px);overflow:auto}
 .mobile-nav .product-links {max-height:none}
 
-.certificate-verification {
+.certificate-verification,.document-trial-invite {
   display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px 24px;
   margin-top:clamp(18px,3vw,34px);padding:16px clamp(16px,3vw,28px);
   border:1px solid #b4cfbe55;border-radius:4px;background:#202923
 }
-.certificate-verification p {color:#c9d9ce;font-size:14px}
-.certificate-verification strong {color:#edf3ee;font-size:16px}
-.certificate-verification .button {white-space:normal}
+.certificate-verification p,.document-trial-invite p {color:#c9d9ce;font-size:14px}
+.certificate-verification strong,.document-trial-invite strong {color:#edf3ee;font-size:16px}
+.certificate-verification .button,.document-trial-invite .button {white-space:normal}
+.document-trial-invite p {flex:1 1 30rem}
+@media(max-width:600px) {
+  .document-trial-invite .button,.documents-page .certification-overview .button {width:100%;gap:12px}
+  .documents-page .certification-overview .actions {gap:12px}
+}
 .certificate-hero {padding-block:clamp(36px,6vw,72px)}
 .certificate-hero .hero-art {max-width:430px;width:100%;justify-self:end}
 .certificate-hero .sculpture {aspect-ratio:1.16}

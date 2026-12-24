@@ -106,6 +106,17 @@ test('certifications lead into search and the Documents page connects both servi
   assert(read('scripts/build-hosting.cjs').includes("'documents.html'"));
 });
 
+test('business visitors can request a private document trial or explore either public example', () => {
+  for (const page of ['index.html', 'business.html', 'documents.html']) {
+    const content = read(page).split('<main id="main">')[1].split('</main>')[0];
+    assert.equal(content.split('href="https://learn.realknowledgeonline.com/document-trial/"').length - 1, 1, page);
+    for (const example of ['employee-resources', 'certification']) {
+      assert(content.includes('href="https://learn.realknowledgeonline.com/examples/' + example + '/"'), page);
+    }
+  }
+  assert(read('privacy.html').includes('id="document-trial"'));
+});
+
 test('public product pages defer purchasing to the learner site without a dated launch hold', () => {
   for (const page of pageNames) {
     assert.doesNotMatch(read(page), /launch-notice|Available December 16th|Purchases are currently unavailable/i, page);
