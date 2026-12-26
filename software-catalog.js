@@ -176,7 +176,8 @@
     }
     else aside.append(node('p',action.label,'software-unavailable'));
     if (item.priceCents > 0) {
-      aside.append(link('Find your purchased download',apiOrigin+'/software/?id='+encodeURIComponent(item.id),'text-link software-owned-link'));
+      aside.append(node('p','Already purchased or received access?', 'software-file'),
+        link('Sign in to download',apiOrigin+'/software/?id='+encodeURIComponent(item.id),'text-link software-owned-link'));
     }
     if (item.free && action.url && item.downloadName) {
       const size = item.downloadBytes ? ' · ' + new Intl.NumberFormat('en-US',{maximumFractionDigits:1}).format(item.downloadBytes / (1024*1024)) + ' MiB' : '';
