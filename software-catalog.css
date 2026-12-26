@@ -119,6 +119,21 @@
   margin-block: 16px 8px;
 }
 .software-item-header .software-maker { font-size: 17px; }
+.software-lead {
+  max-width: 65ch;
+  margin-top: 14px;
+  font-size: clamp(17px,1.5vw,20px);
+  line-height: 1.55;
+  color: #e1eae5;
+}
+.software-gallery-jump {
+  min-height: 42px;
+  margin-top: 4px;
+  font-size: 14px;
+  color: #b6dfc5;
+}
+#software-screenshots { scroll-margin-top: 60px; }
+.software-item-header:has(.software-gallery-jump) { margin-block-end: 20px; }
 .software-item-body {
   display: grid;
   grid-template-columns: minmax(0,1fr) minmax(260px,360px);
@@ -165,10 +180,15 @@
   background: #161d19;
   overflow: hidden;
 }
-.software-screenshot-link img { display: block; width: 100%; height: auto; }
+.software-screenshot-link img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16/9;
+  object-fit: contain;
+}
 .software-main [hidden] { display: none !important; }
 
 @media(max-width:650px) {
   .software-item-body { grid-template-columns: minmax(0,1fr); }
-  .software-release { max-width: 440px; }
+  .software-release { grid-row: 1; max-width: 440px; padding: 18px; }
 }

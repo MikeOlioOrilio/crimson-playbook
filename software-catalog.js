@@ -141,9 +141,17 @@
   function renderDetail(item, enabled) {
     intro.hidden = true;
     document.title = item.name + ' | Software | Real Knowledge LLC';
+    const meta = document.querySelector('meta[name="description"]');
+    if (meta && item.summary) meta.content = item.summary;
     const back = link('← All software','software.html','text-link software-back');
     const heading = node('header', '', 'software-item-header');
     heading.append(categoryLabel(item), node('h1', item.name), node('p', item.maker, 'software-maker'));
+    if (item.summary && item.description && !item.description.startsWith(item.summary.replace(/…$/, ''))) {
+      heading.append(node('p', item.summary, 'software-lead'));
+    }
+    if (item.screenshots.length) {
+      heading.append(link('View screenshots ↓', '#software-screenshots', 'text-link software-gallery-jump'));
+    }
     const body = node('div', '', 'software-item-body');
     const description = node('div', '', 'software-description');
     if (item.description || item.summary) {
@@ -186,6 +194,7 @@
       gallery.setAttribute('aria-labelledby','software-screenshots');
       const title = node('h2','Screenshots');
       title.id = 'software-screenshots';
+      title.tabIndex = -1;
       const grid = node('ul','','software-gallery-grid');
       for (const shot of item.screenshots) {
         const li = node('li');
