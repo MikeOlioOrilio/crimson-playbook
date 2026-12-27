@@ -24,7 +24,7 @@ test('software counts a displayed product and only a live purchase click, never 
       nodes.push(value);
       return value;
     }
-    const document={getElementById:node,createElement:node};
+    const document={getElementById:node,createElement:node,querySelector:()=>null};
     const item={id:'kinfolio',name:'Kinfolio',maker:'Real Knowledge',category:'Photography',
       free,priceCents:free?0:1999,checkoutUrl:'https://learn.realknowledgeonline.com/software/?id=kinfolio',
       downloadUrl:'https://learn.realknowledgeonline.com/example'};
