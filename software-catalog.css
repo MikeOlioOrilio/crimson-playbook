@@ -197,6 +197,78 @@
 .kinfolio-policies { margin-block-start: 18px; display: grid; grid-template-columns: auto 1fr; gap: 8px 15px; font-size: 14px; }
 .software-main [hidden] { display: none !important; }
 
+.software-card:has(.kinfolio-card-guide) { display: flex; flex-direction: column; }
+.software-card:has(.kinfolio-card-guide) .software-card-link { height: auto; flex: 1; }
+.kinfolio-card-guide {
+  border-top: 1px solid #d0e4d72b;
+  padding: 14px clamp(20px,2.5vw,30px);
+  color: #c6efd5;
+  font-size: 14px;
+  font-weight: 600;
+}
+.kinfolio-card-guide::before, .kinfolio-jumps a:first-child::before {
+  content: "";
+  display: inline-block;
+  border-block: 5px solid transparent;
+  border-left: 8px solid currentColor;
+  margin-right: 9px;
+}
+.kinfolio-card-guide:hover, .kinfolio-video-links a:hover { color: white; }
+.kinfolio-jumps { display: flex; flex-wrap: wrap; column-gap: 26px; margin-top: 8px; }
+.kinfolio-jumps .text-link { margin-block: 0; gap: 0; }
+.kinfolio-jumps a:first-child { font-weight: 600; color: #d1f2da; }
+.kinfolio-guide { margin-bottom: 28px; min-width: 0; scroll-margin-top: 36px; }
+.kinfolio-player {
+  position: relative;
+  aspect-ratio: 16/9;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #0b352d;
+  box-shadow: 0 0 0 1px #c3e6d039;
+}
+.kinfolio-player video { display: block; width: 100%; height: 100%; }
+.kinfolio-play {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%,-50%);
+  border-radius: 50%;
+  border: 1px solid #fff9;
+  background: #fffbef;
+  color: #0b453a;
+  width: clamp(50px,6vw,78px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 5px 24px #001c1866;
+}
+.kinfolio-play::before {
+  content: "";
+  border-block: 12px solid transparent;
+  border-left: 19px solid currentColor;
+  margin-left: 5px;
+}
+.kinfolio-play:hover { background: #c7f5d8; }
+.kinfolio-chapters { margin-top: 12px; border-bottom: 1px solid #d0e4d736; }
+.kinfolio-chapters summary { cursor: pointer; font-weight: 600; padding: 8px 0 13px; color: #ddede2; }
+.kinfolio-chapters ol { list-style: none; margin: 0 0 15px; padding: 0; display: grid; grid-template-columns: repeat(auto-fit,minmax(min(235px,100%),1fr)); gap: 2px 12px; }
+.kinfolio-chapters button {
+  display: flex;
+  align-items: baseline;
+  width: 100%;
+  text-align: left;
+  padding: 9px 6px;
+  font-size: 14px;
+  border: none;
+  background: transparent;
+  color: #f2f6f3;
+  border-radius: 4px;
+}
+.kinfolio-chapters button span { flex: 0 0 47px; color: #a8dfbd; font-variant-numeric: tabular-nums; }
+.kinfolio-chapters button:hover, .kinfolio-chapters button[aria-current] { background: #285042; }
+.kinfolio-video-links { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 12px; color: #b6dfc5; font-size: 14px; }
+.kinfolio-video-links a { text-decoration: underline; text-underline-offset: 4px; }
+.software-main:has(.kinfolio-guide) { padding-top: clamp(28px,3.8vw,58px); }
+
 @media(max-width:650px) {
   .software-item-body { grid-template-columns: minmax(0,1fr); }
   .software-release { grid-row: 1; max-width: 440px; padding: 18px; }

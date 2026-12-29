@@ -7,6 +7,31 @@ const {normalizeItem, actionFor} = require('../software-catalog.js');
 const {pageNames, renderPageHtml, syncPublicPages} = require('./product-ui.cjs');
 const root = path.resolve(__dirname, '..');
 const read = name => fs.readFileSync(path.join(root, name), 'utf8');
+
+test('Kinfolio tutorial, transcript and timed English captions are included in public hosting', () => {
+  const stem = 'assets/kinfolio/how-to-use-kinfolio';
+  const build = read('scripts/build-hosting.cjs');
+  const catalog = read('software-catalog.js');
+  assert.ok(catalog.includes(stem));
+  assert.ok(!catalog.includes('earlier version of Kinfolio'));
+  for (const ext of ['mp4','jpg','en.vtt','txt']) {
+    const file = stem + '.' + ext;
+    assert.ok(build.includes("'" + file + "'"), file);
+    assert.ok(fs.statSync(path.join(root, file)).size > 500, file);
+  }
+  const captions = read(stem + '.en.vtt').trim().split(/\r?\n\r?\n/);
+  assert.equal(captions.shift(), 'WEBVTT');
+  const transcript = read(stem + '.txt').replace(/\s+/g, ' ');
+  assert.ok(captions.length > 0);
+  let last = '00:00:00.000';
+  for (const cue of captions) {
+    const [timing, ...lines] = cue.split(/\r?\n/);
+    const [start, end] = timing.split(' --> ');
+    assert.ok(start >= last && end > start, timing);
+    assert.ok(transcript.includes(lines.join(' ')), lines.join(' '));
+    last = end;
+  }
+});
 const editorial = html => [...html.matchAll(/<article class="certification-choice"[^>]*>([\s\S]*?)<\/article>/g)].map(match => match[1].replace(/<h3[^>]*>[\s\S]*?<\/h3>/, '').replace(/<a class="button secondary"[^>]*>[\s\S]*?<\/a>/, '').replace(/data-certification-course="[^"]+"/, 'data-certification-course="catalog"'));
 
 test('all public desktop/mobile product menus and certification cards are current', () => {

@@ -1,0 +1,62 @@
+How to use Kinfolio for Windows
+Real Knowledge LLC   /   Version 1.21   /   2 min 28 sec
+
+The tutorial uses a sample library and illustrative phone screens. For your first scan, click “Choose a folder” in the empty library. Always scan the code on your own PC.
+
+0:00   Getting started
+
+You remember that afternoon at the lake with Mom. But which year was it? Let’s find that photo in Kinfolio.
+
+0:08   Scan photos and videos
+
+Start with Scan folder. Browse to a folder on your computer, an external drive, or your home network.
+
+Want home movies too? Check Include videos. Kinfolio samples every seven seconds and skips videos over fifteen minutes.
+
+Click Start scan. Stop anytime and scan the same folder again to pick up where you left off.
+
+0:30   Name and merge groups
+
+Kinfolio groups similar faces on your PC. Open a group you recognize, check the pictures, type a name, and click Name group.
+
+Here’s Mom again. Drag her group onto Mom in the sidebar, then confirm the merge. That brings her pictures together.
+
+0:47   Auto Match Groups
+
+As you name more people, try Auto Match Groups. Choose Compare faces, uncheck uncertain suggestions, then apply the matches.
+
+0:55   Find a person
+
+In Find a person, type Jordan. Open the collection and use the timeline to explore one year or all years.
+
+1:03   With people
+
+Now choose With people and add Mom. Here are the photos they’re both in. There’s our lake day! Double-click to open the picture.
+
+1:12   Export copies
+
+Want copies for a family album? Choose Export results, check the files you want, and pick a destination. The originals stay put.
+
+1:21   Tag Originals
+
+To make names searchable outside Kinfolio, back up your files first. Choose Tag Originals and review your selection. This writes names into the files themselves.
+
+1:31   Send to Phone
+
+You can also move pictures to your phone for free. Connect both devices to trusted home Wi-Fi. This local connection is unencrypted.
+
+Choose Send to Phone, select your favorites, and continue. Confirm you trust the network, then click Start sharing.
+
+Scan the code with your iPhone or Android camera. Approve only if the six digits match. Download your pictures, then stop sharing.
+
+1:58   Receive from Phone
+
+Going the other way? Choose Receive from Phone and a folder to save to. Start receiving, then pair your phone the same way.
+
+On your phone, choose photos and videos, then tap Send. Wait for confirmation. On your computer, click Finish and scan to review and name faces.
+
+2:18   Kinfolio for Windows
+
+Kinfolio is free for Windows. Only sending online through Share with Friends requires a paid plan. Start with one folder today.
+
+https://realknowledgeonline.com/software.html?id=kinfolio

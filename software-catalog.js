@@ -81,6 +81,86 @@
     return node('span', item.category, 'software-category-label');
   }
 
+  const guideId = 'kinfolio-tutorial';
+  const guidePath = 'assets/kinfolio/how-to-use-kinfolio';
+  const hasGuide = item => item.id === 'kinfolio' && item.free;
+  const chapters = [
+    [0, 'Getting started'],
+    [8, 'Scan photos and videos'],
+    [30, 'Name a group'],
+    [39, 'Drag and merge'],
+    [47, 'Auto Match Groups'],
+    [55, 'Find a person'],
+    [63, 'With people'],
+    [72, 'Export copies'],
+    [81, 'Tag Originals'],
+    [91, 'Send to Phone'],
+    [118, 'Receive from Phone'],
+    [135, 'Review recent imports']
+  ];
+
+  function kinfolioGuide() {
+    const section = node('section', '', 'kinfolio-guide');
+    section.id = guideId;
+    section.setAttribute('aria-label', 'How to use Kinfolio');
+    const player = node('video');
+    player.controls = true;
+    player.playsInline = true;
+    player.preload = 'none';
+    player.setAttribute('aria-label', 'How to use Kinfolio for Windows');
+    player.width = 1600;
+    player.height = 900;
+    player.poster = guidePath + '.jpg';
+    player.src = guidePath + '.mp4';
+    const track = node('track');
+    track.kind = 'captions';
+    track.srclang = 'en';
+    track.label = 'English';
+    track.src = guidePath + '.en.vtt';
+    player.append(track);
+    const frame = node('div', '', 'kinfolio-player');
+    const play = node('button', '', 'kinfolio-play');
+    play.type = 'button';
+    play.setAttribute('aria-label', 'Play the Kinfolio tutorial');
+    frame.append(player, play);
+    const list = node('ol');
+    function start(seconds) {
+      if (seconds !== undefined) player.currentTime = seconds;
+      player.focus({preventScroll:true});
+      player.scrollIntoView({block:'nearest'});
+      player.play().catch(() => {
+        // Native controls and a direct link remain available if playback is blocked.
+        if (player.paused) play.hidden = false;
+      });
+    }
+    play.addEventListener('click', () => start());
+    player.addEventListener('play', () => { play.hidden = true; });
+    player.addEventListener('ended', () => { play.hidden = false; });
+    const buttons = chapters.map(([seconds,title]) => {
+      const entry = node('li'), button = node('button');
+      button.type = 'button';
+      button.append(node('span', Math.floor(seconds/60) + ':' + String(seconds%60).padStart(2,'0')), title);
+      button.addEventListener('click', () => start(seconds));
+      entry.append(button);
+      list.append(entry);
+      return button;
+    });
+    let active = -1;
+    player.addEventListener('timeupdate', () => {
+      const index = chapters.findLastIndex(([time]) => player.currentTime >= time);
+      if (index === active) return;
+      buttons[active]?.removeAttribute('aria-current');
+      buttons[index]?.setAttribute('aria-current', 'true');
+      active = index;
+    });
+    const menu = node('details', '', 'kinfolio-chapters');
+    menu.append(node('summary', 'Jump to a chapter'), list);
+    const links = node('div', '', 'kinfolio-video-links');
+    links.append(link('Open video in full size', guidePath + '.mp4'), link('Read transcript', guidePath + '.txt'));
+    section.append(frame, menu, links);
+    return section;
+  }
+
   const status = get('software-status');
   const retry = get('software-retry');
   const catalog = get('software-catalog');
@@ -113,6 +193,9 @@
     content.append(bottom);
     anchor.append(content);
     card.append(anchor);
+    if (hasGuide(item)) {
+      card.append(link('Watch how to use Kinfolio', anchor.href + '#' + guideId, 'kinfolio-card-guide'));
+    }
     return card;
   }
   function renderCatalog(list) {
@@ -149,11 +232,17 @@
     if (item.summary && item.description && !item.description.startsWith(item.summary.replace(/…$/, ''))) {
       heading.append(node('p', item.summary, 'software-lead'));
     }
-    if (item.screenshots.length) {
+    if (hasGuide(item)) {
+      const jumps = node('div', '', 'kinfolio-jumps');
+      jumps.append(link('Watch how to use Kinfolio · 2:28', '#' + guideId, 'text-link software-gallery-jump'));
+      if (item.screenshots.length) jumps.append(link('View screenshots ↓', '#software-screenshots', 'text-link software-gallery-jump'));
+      heading.append(jumps);
+    } else if (item.screenshots.length) {
       heading.append(link('View screenshots ↓', '#software-screenshots', 'text-link software-gallery-jump'));
     }
     const body = node('div', '', 'software-item-body');
     const description = node('div', '', 'software-description');
+    if (hasGuide(item)) description.append(kinfolioGuide());
     if (item.description || item.summary) {
       for (const paragraph of (item.description || item.summary).split(/\n\s*\n/)) {
         if (paragraph.trim()) description.append(node('p',paragraph.trim()));
@@ -241,13 +330,17 @@
       }
       gallery.append(title,grid);
       if (item.id === 'kinfolio' && item.free) {
-        gallery.append(node('p','Screenshots show a sample library in an earlier version of Kinfolio.', 'software-file'));
+        gallery.append(node('p','Kinfolio 1.21 for Windows. The screenshots and tutorial use a sample library with AI-generated family photos.', 'software-file'));
       }
       detail.append(gallery);
     }
     detail.hidden = false;
     window.rkMarketing?.signal('products');
     announce('');
+    // The target only exists after the async catalog response.
+    if (hasGuide(item) && location.hash === '#' + guideId) {
+      get(guideId).scrollIntoView({block:'start', behavior:'instant'});
+    }
   }
 
   async function load() {
