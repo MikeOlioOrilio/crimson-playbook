@@ -188,6 +188,40 @@
       verify.append(node('summary','Download checksum'),node('code',item.sha256));
       aside.append(verify);
     }
+    if (item.id === 'kinfolio' && item.free) {
+      const plans = node('section', '', 'kinfolio-plans');
+      plans.setAttribute('aria-labelledby', 'kinfolio-plans-title');
+      const title = node('h2', 'Sending to friends');
+      title.id = 'kinfolio-plans-title';
+      plans.append(title, node('p', 'Receiving is free. To send over the internet, choose a plan in Share with Friends. Online accounts are for adults 18 and older.'));
+      const rates = node('dl');
+      for (const [name, price, allowance] of [
+        ['Family', '$29.99 / year', '5 GB and 1,000 file deliveries per month'],
+        ['Family Plus', '$49.99 / year', '20 GB and 3,000 file deliveries per month'],
+        ['Extra pack', '$7.99 once', '10 GB and 2,000 extra file deliveries for active subscribers']
+      ]) {
+        const term = node('dt', name);
+        term.append(node('span', price));
+        rates.append(term, node('dd', allowance));
+      }
+      plans.append(rates, node('p', 'Prices are in US dollars plus applicable taxes. Plans renew automatically each year. Cancel in the app before renewal to keep access through your paid term. Unused monthly allowances reset. Extra packs carry over and require an active plan.'));
+      description.append(plans);
+      const help = node('details', '', 'kinfolio-help');
+      help.append(node('summary', 'Getting started with sharing'),
+        node('p','Open Share with Friends and sign in using the link sent to your email. Connect with a friend and wait for approval. Select photos or videos under a named person or With People, then choose Share with Friends.'),
+        node('p','Recipients can review, save or decline each item. Unclaimed deliveries expire after seven days. Keep your originals. For help, email info@realknowledgeonline.com.'));
+      description.append(help);
+      const policies = node('div', '', 'kinfolio-policies');
+      for (const [label, url] of [
+        ['Privacy', 'kinfolio-privacy.html'], ['Terms', 'kinfolio-terms.html'],
+        ['Privacidad', 'kinfolio-privacy.html#es'], ['Condiciones', 'kinfolio-terms.html#es']
+      ]) {
+        const a = link(label, url, 'text-link');
+        if (url.endsWith('#es')) a.lang = 'es';
+        policies.append(a);
+      }
+      aside.append(node('p', 'The Windows installer is unsigned. Windows may show an unknown publisher warning. Check the download checksum before running it.', 'software-file'), policies);
+    }
     body.append(description, aside);
     detail.append(back, heading, body);
     if (item.screenshots.length) {
@@ -206,6 +240,9 @@
         grid.append(li);
       }
       gallery.append(title,grid);
+      if (item.id === 'kinfolio' && item.free) {
+        gallery.append(node('p','Screenshots show a sample library in an earlier version of Kinfolio.', 'software-file'));
+      }
       detail.append(gallery);
     }
     detail.hidden = false;

@@ -186,6 +186,15 @@
   aspect-ratio: 16/9;
   object-fit: contain;
 }
+.kinfolio-plans { margin-block-start: 30px; }
+.kinfolio-plans h2 { font: 400 32px/1.15 var(--serif); color: #fff; margin-block-end: 12px; }
+.kinfolio-plans dl { margin: 18px 0; border-bottom: 1px solid #d0e4d733; }
+.kinfolio-plans dt { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 12px; padding-top: 12px; border-top: 1px solid #d0e4d733; font-weight: 600; color: #f0f5f1; }
+.kinfolio-plans dt span { color: #a7e3be; font-variant-numeric: tabular-nums; }
+.kinfolio-plans dd { margin: 2px 0 12px; font-size: 15px; }
+.kinfolio-help { margin-block-start: 22px; }
+.kinfolio-help summary { cursor: pointer; font-weight: 600; color: #cef3da; margin-block-end: 12px; }
+.kinfolio-policies { margin-block-start: 18px; display: grid; grid-template-columns: auto 1fr; gap: 8px 15px; font-size: 14px; }
 .software-main [hidden] { display: none !important; }
 
 @media(max-width:650px) {
