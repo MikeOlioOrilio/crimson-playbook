@@ -171,6 +171,11 @@
 .software-file { margin-block-start: 11px; overflow-wrap: anywhere; }
 .software-checksum summary { cursor: pointer; }
 .software-checksum code { display: block; margin-block-start: 8px; overflow-wrap: anywhere; }
+.pocket-ferry-release { min-width: 0; line-height: 1.5; }
+.pocket-ferry-release .button { width: 100%; justify-content: center; text-align: center; font-size: 14px; white-space: normal; }
+.pocket-ferry-price, .pocket-ferry-installer { border-top: 1px solid #d0e4d733; margin-top: 18px; padding-top: 16px; }
+.pocket-ferry-price { font-size: 16px; font-weight: 600; color: #eff5f0; }
+.pocket-ferry-release .software-owned-link { width: fit-content; color: #c6efd5; font-size: 14px; text-decoration: underline; text-underline-offset: 4px; }
 .software-gallery { margin-block-start: 50px; }
 .software-gallery h2 { font-size: 26px; font-weight: 500; margin-block-end: 15px; }
 .software-screenshot-link {

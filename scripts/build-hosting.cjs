@@ -44,6 +44,7 @@ try {
     'kinfolio-privacy.html', 'kinfolio-terms.html', 'kinfolio-policy.css',
     'assets/kinfolio/how-to-use-kinfolio.mp4', 'assets/kinfolio/how-to-use-kinfolio.jpg',
     'assets/kinfolio/how-to-use-kinfolio.en.vtt', 'assets/kinfolio/how-to-use-kinfolio.txt',
+    'assets/pocket-ferry/PocketFerry-1.1-Setup-x64.exe',
     'software-catalog.js', 'software-catalog.css',
     'loading-status.js', 'loading-status.css', 'app.js', 'navigation.js', 'product-registry.js', 'account-navigation.js', 'certification-review-dates.js', 'certification-filters.js', 'company-document-pricing.js', 'styles.css', 'public-chat.js', 'public-chat.css', 'assets/logo.jpg',
     'admin/index.html', 'admin/instructor-guide.html', 'admin/admin.css', 'admin/admin.js',

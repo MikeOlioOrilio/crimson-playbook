@@ -77,6 +77,8 @@
   function priceLabel(item) {
     return item.free ? 'Free' : item.priceCents > 0 ? currency.format(item.priceCents / 100) : 'Unavailable';
   }
+  const pocketFerrySetup = '/assets/pocket-ferry/PocketFerry-1.1-Setup-x64.exe';
+  const hasTrial = item => item.id === 'pocket-ferry' && item.priceCents > 0;
   function categoryLabel(item) {
     return node('span', item.category, 'software-category-label');
   }
@@ -179,7 +181,8 @@
   function card(item) {
     const card = node('li', '', 'software-card');
     const anchor = link('', 'software.html?id=' + encodeURIComponent(item.id), 'software-card-link');
-    anchor.setAttribute('aria-label', item.name + ' · ' + item.maker + ' · ' + priceLabel(item));
+    const offer = hasTrial(item) ? 'Free trial · ' + priceLabel(item) + ' once' : priceLabel(item);
+    anchor.setAttribute('aria-label', item.name + ' · ' + item.maker + ' · ' + offer);
     if (item.screenshots.length) {
       const media = node('div', '', 'software-card-media');
       media.append(screenshot(item.screenshots[0], true));
@@ -189,7 +192,7 @@
     content.append(categoryLabel(item), node('h2', item.name), node('p', item.maker, 'software-maker'));
     if (item.summary) content.append(node('p', item.summary, 'software-card-summary'));
     const bottom = node('div', '', 'software-card-bottom');
-    bottom.append(node('strong', priceLabel(item), 'software-price'), node('span','View details →','software-card-details'));
+    bottom.append(node('strong', offer, 'software-price'), node('span','View details →','software-card-details'));
     content.append(bottom);
     anchor.append(content);
     card.append(anchor);
@@ -248,7 +251,11 @@
         if (paragraph.trim()) description.append(node('p',paragraph.trim()));
       }
     }
-    const aside = node('aside', '', 'software-release');
+    const trial = hasTrial(item);
+    if (trial) {
+      description.append(node('p','You can send or receive multiple files in one session. A session counts when the first file transfers successfully, including when you open a full-size original on your phone. Thumbnails and failed attempts don’t count.'));
+    }
+    const aside = node('aside', '', trial ? 'software-release pocket-ferry-release' : 'software-release');
     aside.setAttribute('aria-label', 'Price and download');
     const data = node('dl', '', 'software-release-data');
     const facts = [['Version',item.version],['Platform',item.platform]];
@@ -256,25 +263,37 @@
       if (value) data.append(node('dt',label),node('dd',value));
     }
     if (data.childNodes.length) aside.append(data);
-    aside.append(node('p',priceLabel(item),'software-price'));
+    if (trial) {
+      const download = link('Download free trial', pocketFerrySetup, 'button primary');
+      download.download = '';
+      aside.append(node('h2','3 free transfer sessions','software-price'), download,
+        node('p','Use a trusted private network. Transfers are unencrypted.','software-file'),
+        node('p',priceLabel(item) + ' once, plus applicable tax','pocket-ferry-price'));
+    } else aside.append(node('p',priceLabel(item),'software-price'));
     const action = actionFor(item, enabled);
     if (action.url) {
-      const button = link(action.label,action.url,'button primary');
+      const button = trial ? link('Buy unlimited sessions',action.url,'button secondary') :
+        link(action.label,action.url,'button primary');
       if (!item.free) button.addEventListener('click', () => window.rkMarketing?.signal('clicks'));
       aside.append(button);
     }
     else aside.append(node('p',action.label,'software-unavailable'));
-    if (item.priceCents > 0) {
+    if (trial) {
+      aside.append(node('p','Sign in to Real Knowledge only to buy or restore Pocket Ferry.','software-file'),
+        link('Restore purchase',apiOrigin+'/software/?id=pocket-ferry&access=purchase','text-link software-owned-link'),
+        node('p','This installer is unsigned. Windows may show an unknown publisher warning.','software-file pocket-ferry-installer'));
+    } else if (item.priceCents > 0) {
       aside.append(node('p','Already purchased or received access?', 'software-file'),
         link('Sign in to download',apiOrigin+'/software/?id='+encodeURIComponent(item.id),'text-link software-owned-link'));
     }
-    if (item.free && action.url && item.downloadName) {
+    const showInstaller = (item.free && action.url) || (trial && pocketFerrySetup.endsWith('/' + item.downloadName));
+    if (showInstaller && item.downloadName) {
       const size = item.downloadBytes ? ' · ' + new Intl.NumberFormat('en-US',{maximumFractionDigits:1}).format(item.downloadBytes / (1024*1024)) + ' MiB' : '';
       aside.append(node('p',item.downloadName+size,'software-file'));
     }
-    if (item.free && action.url && item.sha256) {
+    if (showInstaller && item.sha256) {
       const verify = node('details','','software-checksum');
-      verify.append(node('summary','Download checksum'),node('code',item.sha256));
+      verify.append(node('summary',trial ? 'SHA-256 checksum' : 'Download checksum'),node('code',item.sha256));
       aside.append(verify);
     }
     if (item.id === 'kinfolio' && item.free) {
