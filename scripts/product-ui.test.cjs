@@ -8,6 +8,24 @@ const {pageNames, renderPageHtml, syncPublicPages} = require('./product-ui.cjs')
 const root = path.resolve(__dirname, '..');
 const read = name => fs.readFileSync(path.join(root, name), 'utf8');
 
+test('Kinfolio request help and installer verification files match the release', () => {
+  const catalog = read('software-catalog.js');
+  assert.match(catalog, /Friends & media → Requests → Request photos/);
+  assert.match(catalog, /both people need Kinfolio 1\.22 or later/);
+  assert.match(catalog, /60 photos and 1,000 MB total/);
+  const sum = 'assets/kinfolio/Kinfolio-1.22-Setup-x64.exe.sha256.txt';
+  const components = 'assets/kinfolio/Kinfolio-1.22-Components.txt';
+  for (const file of [sum, components]) {
+    assert.ok(catalog.includes(file));
+    assert.ok(read('scripts/build-hosting.cjs').includes(file));
+  }
+  const [hash, filename] = read(sum).trim().split(/\s+/);
+  assert.match(hash, /^[a-f0-9]{64}$/);
+  assert.equal(filename, 'Kinfolio-1.22-Setup-x64.exe');
+  assert.ok(catalog.includes(hash));
+  assert.ok(read(components).includes('Kinfolio 1.22'));
+});
+
 test('Kinfolio tutorial, transcript and timed English captions are included in public hosting', () => {
   const stem = 'assets/kinfolio/how-to-use-kinfolio';
   const build = read('scripts/build-hosting.cjs');

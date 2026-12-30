@@ -294,14 +294,22 @@
     if (showInstaller && item.sha256) {
       const verify = node('details','','software-checksum');
       verify.append(node('summary',trial ? 'SHA-256 checksum' : 'Download checksum'),node('code',item.sha256));
+      if (item.id === 'kinfolio' && item.version === '1.22' &&
+          item.downloadName === 'Kinfolio-1.22-Setup-x64.exe' &&
+          item.sha256.toLowerCase() === '4dc4fce36706f366081be45d094633aa38babd7cd1d05a0e7e267a0462e51f16') {
+        const files = node('div', '', 'kinfolio-policies');
+        files.append(link('Checksum file', 'assets/kinfolio/Kinfolio-1.22-Setup-x64.exe.sha256.txt', 'text-link'),
+          link('Components and licenses', 'assets/kinfolio/Kinfolio-1.22-Components.txt', 'text-link'));
+        verify.append(files);
+      }
       aside.append(verify);
     }
     if (item.id === 'kinfolio' && item.free) {
       const plans = node('section', '', 'kinfolio-plans');
       plans.setAttribute('aria-labelledby', 'kinfolio-plans-title');
-      const title = node('h2', 'Sending to friends');
+      const title = node('h2', 'Sharing with friends');
       title.id = 'kinfolio-plans-title';
-      plans.append(title, node('p', 'Receiving is free. To send over the internet, choose a plan in Share with Friends. Online accounts are for adults 18 and older.'));
+      plans.append(title, node('p', 'Looking for Grandma’s reunion photos? With Family or Family Plus, ask a connected friend and cover their reply with your allowance. They can choose photos and send them to you for free. Receiving files is free. Online accounts are for adults 18 and older.'));
       const rates = node('dl');
       for (const [name, price, allowance] of [
         ['Family', '$29.99 / year', '5 GB and 1,000 file deliveries per month'],
@@ -316,7 +324,9 @@
       description.append(plans);
       const help = node('details', '', 'kinfolio-help');
       help.append(node('summary', 'Getting started with sharing'),
-        node('p','Open Share with Friends and sign in using the link sent to your email. Connect with a friend and wait for approval. Select photos or videos under a named person or With People, then choose Share with Friends.'),
+        node('p','Open Sharing account & inbox from the three-dot menu. Sign in, open Friends & media and confirm your connection. To send your own photos or videos, select them under a named person or With people, then choose Share with Friends.'),
+        node('p','To request photos, both people need Kinfolio 1.22 or later. Open Friends & media → Requests → Request photos. Write a private note and set limits of up to 60 photos and 1,000 MB total. Tell your friend to click Refresh in Requests. Requests expire after seven days.'),
+        node('p','To reply for free, click Choose photos in the request. Pick a name in your library, select the photos and review them before sending. Completed uploads and previews use the requester’s allowance, even if later declined. Videos are excluded.'),
         node('p','Recipients can review, save or decline each item. Unclaimed deliveries expire after seven days. Keep your originals. For help, email info@realknowledgeonline.com.'));
       description.append(help);
       const policies = node('div', '', 'kinfolio-policies');
@@ -349,7 +359,7 @@
       }
       gallery.append(title,grid);
       if (item.id === 'kinfolio' && item.free) {
-        gallery.append(node('p','Kinfolio 1.21 for Windows. The screenshots and tutorial use a sample library with AI-generated family photos.', 'software-file'));
+        gallery.append(node('p','The screenshots and tutorial show Kinfolio 1.21 with AI-generated sample photos. Photo requests are available in version 1.22 and later.', 'software-file'));
       }
       detail.append(gallery);
     }
