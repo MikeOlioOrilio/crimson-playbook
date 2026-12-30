@@ -15,7 +15,7 @@ test('only storefront pages request the shared first-party visit helper',()=>{
   for(const name of ['privacy','admin/index']) assert.doesNotMatch(read(name+'.html'),/marketing-visit\.js/);
 });
 
-test('software counts a displayed product and only a live purchase click, never an existing or free download',async()=>{
+test('the purchase funnel counts displayed products and live purchase clicks, excluding free downloads',async()=>{
   for(const [free,enabled] of [[false,true],[false,false],[true,true]]) {
     const hits=[],nodes=[];
     function node() {
@@ -36,4 +36,108 @@ test('software counts a displayed product and only a live purchase click, never 
     for (const link of nodes.filter(entry=>entry.href)) link.events.click?.();
     assert.deepEqual(hits,!free&&enabled?['products','clicks']:['products']);
   }
+});
+
+const api = 'https://learn.realknowledgeonline.com/api/software-catalog';
+const installer = api+'?action=download&id=kinfolio';
+const trial = api+'?action=trial-download&id=pocket-ferry';
+const kinfolio = {id:'kinfolio',name:'Kinfolio',maker:'Real Knowledge',category:'Photos',
+  version:'1.22',free:true,priceCents:0,downloadUrl:installer};
+const pocket = {id:'pocket-ferry',name:'Pocket Ferry',maker:'Real Knowledge',category:'Transfers',
+  version:'1.1',free:false,priceCents:499,checkoutUrl:'https://learn.realknowledgeonline.com/software/?id=pocket-ferry'};
+
+async function browse(item,rkMarketing,{search='?id='+item.id,prerendering=false,enabled=true}={}) {
+  const nodes=[],events={},ids={};
+  function node() {
+    const el = {childNodes:[],dataset:{},events:{},setAttribute(){},
+      replaceChildren(...children){this.childNodes=children;},
+      append(...children){this.childNodes.push(...children);},
+      addEventListener(name,callback){this.events[name]=callback;}};
+    nodes.push(el);
+    return el;
+  }
+  const document = {prerendering,getElementById:key=>ids[key]??=node(),createElement:node,querySelector:()=>null,
+    addEventListener(name,callback){events[name]=callback;}};
+  vm.runInNewContext(read('software-catalog.js'),{document,location:{search},URL,URLSearchParams,AbortSignal,
+    fetch:async()=>({ok:true,json:async()=>({items:[item],purchasingEnabled:enabled})}),window:{rkMarketing}});
+  await new Promise(resolve=>setImmediate(resolve));
+  assert.ok(ids['software-retry'].hidden,'catalog rendered without errors');
+  return {events,links:nodes.filter(n=>n.href),link:title=>nodes.find(n=>n.href&&n.textContent===title)};
+}
+
+test('Kinfolio and trial download requests use the right channel and stay separate from paid checkout',async()=>{
+  for (const [item,label,url] of [[kinfolio,'Download free',installer],[pocket,'Download free trial',trial]]) {
+    const purchase=[],software=[];
+    let source='youtube';
+    const {links,link}=await browse(item,{signal:step=>purchase.push(step),
+      software:(...args)=>software.push(args),softwareSource:()=>source});
+    const download=link(label);
+    assert.equal(download.href,url+'&src=youtube');
+    assert.deepEqual(software,[['view',item.id,item.version]]);
+    for (const a of links.filter(a=>a!==download)) {
+      assert.ok(!a.href.includes('src='));
+      a.events.click?.();
+    }
+    assert.deepEqual(purchase,item.free?['products']:['products','clicks']);
+    assert.equal(software.length,1);
+    source='instagram';
+    download.events.click({});
+    assert.equal(download.href,url+'&src=instagram');
+    assert.deepEqual(software[1],['download',item.id,item.version]);
+    source='linkedin';
+    download.events.auxclick({button:1});
+    assert.equal(download.href,url+'&src=linkedin');
+    assert.equal(software.length,3);
+    download.events.auxclick({button:2});
+    download.events.click({defaultPrevented:true});
+    assert.equal(software.length,3);
+    assert.deepEqual(purchase,item.free?['products']:['products','clicks']);
+    for(const channel of ['direct','referral','facebook','search','',undefined,'instagram&user=123','session-id','youtube-find']) {
+      source=channel;
+      download.events.contextmenu();
+      assert.equal(download.href,['direct','referral','facebook','search'].includes(channel)?url+'&src='+channel:url);
+    }
+  }
+});
+
+test('optional measurement never blocks download links and strips a stale source when disabled',async()=>{
+  for (const helper of [undefined,{},{
+    signal(){throw Error('blocked');},software(){throw Error('blocked');},softwareSource(){throw Error('blocked');}
+  }]) {
+    const page=await browse(kinfolio,helper);
+    const download=page.link('Download free');
+    download.events.click({});
+    assert.equal(download.href,installer);
+  }
+  let source='instagram';
+  const page=await browse(pocket,{softwareSource:()=>source},{enabled:false});
+  assert.equal(page.link('Buy unlimited sessions'),undefined);
+  const download=page.link('Download free trial');
+  assert.equal(download.href,trial+'&src=instagram');
+  source='';
+  download.events.click({});
+  assert.equal(download.href,trial);
+  const signed='https://storage.googleapis.com/example/file?signature=example';
+  const alt=await browse({...kinfolio,downloadUrl:signed},{softwareSource:()=> 'linkedin'});
+  assert.equal(alt.link('Download free').href,signed);
+});
+
+test('only a displayed program detail page counts, including after prerender activation',async()=>{
+  const events=[];
+  const helper={software:(...args)=>events.push(args)};
+  await browse(kinfolio,helper,{search:''});
+  await browse(kinfolio,helper,{search:'?id=absent'});
+  await browse({...kinfolio,id:'other-program'},helper);
+  const page=await browse(kinfolio,helper,{prerendering:true});
+  assert.deepEqual(events,[]);
+  page.events.prerenderingchange();
+  assert.deepEqual(events,[['view','kinfolio','1.22']]);
+});
+
+test('Pocket Ferry delivery keeps its installer and attachment header after the trial redirect',()=>{
+  const path='/assets/pocket-ferry/PocketFerry-1.1-Setup-x64.exe';
+  const route=JSON.parse(read('firebase.json')).hosting.headers.find(h=>h.source===path);
+  assert.equal(route.headers.find(h=>h.key==='Content-Disposition').value,
+    'attachment; filename="PocketFerry-1.1-Setup-x64.exe"');
+  assert.ok(read('scripts/build-hosting.cjs').includes(path.slice(1)));
 });

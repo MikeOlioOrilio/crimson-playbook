@@ -77,8 +77,40 @@
   function priceLabel(item) {
     return item.free ? 'Free' : item.priceCents > 0 ? currency.format(item.priceCents / 100) : 'Unavailable';
   }
-  const pocketFerrySetup = '/assets/pocket-ferry/PocketFerry-1.1-Setup-x64.exe';
+  const pocketFerryVersion = '1.1';
+  const pocketFerrySetup = 'PocketFerry-' + pocketFerryVersion + '-Setup-x64.exe';
+  const trialUrl = apiOrigin + '/api/software-catalog?action=trial-download&id=pocket-ferry';
   const hasTrial = item => item.id === 'pocket-ferry' && item.priceCents > 0;
+  const downloadSources = new Set(['youtube','linkedin','instagram','facebook','direct','search','referral']);
+
+  function measureSoftware(item, stage) {
+    try {
+      window.rkMarketing?.software?.(stage, item.id, hasTrial(item) ? pocketFerryVersion : item.version);
+    } catch { /* A blocked visit helper must never interrupt the storefront. */ }
+  }
+
+  function installerLink(anchor, item) {
+    // Only the two first-party redirects accept attribution. Never rewrite a
+    // signed storage URL or put a visit identifier in a shareable link.
+    const base = anchor.href;
+    const expected = hasTrial(item) ? trialUrl : apiOrigin + '/api/software-catalog?action=download&id=kinfolio';
+    function refreshSource() {
+      if (base !== expected) return;
+      let source;
+      try { source = window.rkMarketing?.softwareSource?.(); } catch {}
+      anchor.href = downloadSources.has(source) ? base + '&src=' + source : base;
+    }
+    function activate(event) {
+      if (event?.defaultPrevented) return;
+      refreshSource();
+      measureSoftware(item, 'download');
+    }
+    refreshSource();
+    anchor.addEventListener('click', activate);
+    anchor.addEventListener('auxclick', event => { if (event.button === 1) activate(event); });
+    anchor.addEventListener('contextmenu', refreshSource);
+  }
+
   function categoryLabel(item) {
     return node('span', item.category, 'software-category-label');
   }
@@ -264,8 +296,9 @@
     }
     if (data.childNodes.length) aside.append(data);
     if (trial) {
-      const download = link('Download free trial', pocketFerrySetup, 'button primary');
+      const download = link('Download free trial', trialUrl, 'button primary');
       download.download = '';
+      installerLink(download, item);
       aside.append(node('h2','3 free transfer sessions','software-price'), download,
         node('p','Use a trusted private network. Transfers are unencrypted.','software-file'),
         node('p',priceLabel(item) + ' once, plus applicable tax','pocket-ferry-price'));
@@ -274,7 +307,8 @@
     if (action.url) {
       const button = trial ? link('Buy unlimited sessions',action.url,'button secondary') :
         link(action.label,action.url,'button primary');
-      if (!item.free) button.addEventListener('click', () => window.rkMarketing?.signal('clicks'));
+      if (!item.free) button.addEventListener('click', () => window.rkMarketing?.signal?.('clicks'));
+      else if (item.id === 'kinfolio') installerLink(button, item);
       aside.append(button);
     }
     else aside.append(node('p',action.label,'software-unavailable'));
@@ -286,7 +320,7 @@
       aside.append(node('p','Already purchased or received access?', 'software-file'),
         link('Sign in to download',apiOrigin+'/software/?id='+encodeURIComponent(item.id),'text-link software-owned-link'));
     }
-    const showInstaller = (item.free && action.url) || (trial && pocketFerrySetup.endsWith('/' + item.downloadName));
+    const showInstaller = (item.free && action.url) || (trial && pocketFerrySetup === item.downloadName);
     if (showInstaller && item.downloadName) {
       const size = item.downloadBytes ? ' · ' + new Intl.NumberFormat('en-US',{maximumFractionDigits:1}).format(item.downloadBytes / (1024*1024)) + ' MiB' : '';
       aside.append(node('p',item.downloadName+size,'software-file'));
@@ -364,7 +398,12 @@
       detail.append(gallery);
     }
     detail.hidden = false;
-    window.rkMarketing?.signal('products');
+    try { window.rkMarketing?.signal?.('products'); } catch {}
+    if (trial || (item.id === 'kinfolio' && item.free)) {
+      const view = () => measureSoftware(item, 'view');
+      if (document.prerendering) document.addEventListener('prerenderingchange', view, {once:true});
+      else view();
+    }
     announce('');
     // The target only exists after the async catalog response.
     if (hasGuide(item) && location.hash === '#' + guideId) {
