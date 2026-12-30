@@ -42,7 +42,7 @@ const api = 'https://learn.realknowledgeonline.com/api/software-catalog';
 const installer = api+'?action=download&id=kinfolio';
 const trial = api+'?action=trial-download&id=pocket-ferry';
 const kinfolio = {id:'kinfolio',name:'Kinfolio',maker:'Real Knowledge',category:'Photos',
-  version:'1.22',free:true,priceCents:0,downloadUrl:installer};
+  version:'1.28',free:true,priceCents:0,downloadUrl:installer};
 const pocket = {id:'pocket-ferry',name:'Pocket Ferry',maker:'Real Knowledge',category:'Transfers',
   version:'1.1',free:false,priceCents:499,checkoutUrl:'https://learn.realknowledgeonline.com/software/?id=pocket-ferry'};
 
@@ -131,7 +131,27 @@ test('only a displayed program detail page counts, including after prerender act
   const page=await browse(kinfolio,helper,{prerendering:true});
   assert.deepEqual(events,[]);
   page.events.prerenderingchange();
-  assert.deepEqual(events,[['view','kinfolio','1.22']]);
+  assert.deepEqual(events,[['view','kinfolio','1.28']]);
+});
+
+test('Kinfolio 1.28 shows cleanup previews and verified installer files only for the matching release',async()=>{
+  const [sha256,downloadName]=read('assets/kinfolio/Kinfolio-1.28-Setup-x64.exe.sha256.txt').trim().split(/\s+/);
+  const release={...kinfolio,sha256,downloadName,downloadBytes:130191326};
+  const page=await browse(release);
+  assert.equal(page.link('Download free').href,installer);
+  assert.equal(page.link('Checksum file').href,'assets/kinfolio/'+downloadName+'.sha256.txt');
+  assert.equal(page.link('Components and licenses').href,'assets/kinfolio/Kinfolio-1.28-Components.txt');
+  assert.equal(page.links.filter(a=>a.href.endsWith('.png')).length,2);
+  assert.ok(page.links.some(a=>a.href==='#kinfolio-cleanup'));
+  for (const changed of [{sha256:'0'.repeat(64)},{downloadName:'different.exe'},{version:'1.29'}]){
+    const preview=await browse({...release,...changed});
+    assert.equal(preview.link('Checksum file'),undefined);
+    assert.equal(preview.link('Components and licenses'),undefined);
+  }
+  for (const item of [{...kinfolio,version:'1.22'},pocket]){
+    const unrelated=await browse(item);
+    assert.ok(!unrelated.links.some(a=>a.href.includes('kinfolio-cleanup')||a.href.includes('Kinfolio-1.28-')));
+  }
 });
 
 test('Pocket Ferry delivery keeps its installer and attachment header after the trial redirect',()=>{

@@ -13,17 +13,23 @@ test('Kinfolio request help and installer verification files match the release',
   assert.match(catalog, /Friends & media → Requests → Request photos/);
   assert.match(catalog, /both people need Kinfolio 1\.22 or later/);
   assert.match(catalog, /60 photos and 1,000 MB total/);
-  const sum = 'assets/kinfolio/Kinfolio-1.22-Setup-x64.exe.sha256.txt';
-  const components = 'assets/kinfolio/Kinfolio-1.22-Components.txt';
-  for (const file of [sum, components]) {
+  const sum = 'assets/kinfolio/Kinfolio-1.28-Setup-x64.exe.sha256.txt';
+  const components = 'assets/kinfolio/Kinfolio-1.28-Components.txt';
+  for (const file of [sum, components, 'assets/kinfolio/Kinfolio-1.28-find-duplicates.png',
+      'assets/kinfolio/Kinfolio-1.28-photo-cleanup.png']) {
     assert.ok(catalog.includes(file));
     assert.ok(read('scripts/build-hosting.cjs').includes(file));
+    assert.ok(fs.statSync(path.join(root, file)).size > 0);
   }
   const [hash, filename] = read(sum).trim().split(/\s+/);
   assert.match(hash, /^[a-f0-9]{64}$/);
-  assert.equal(filename, 'Kinfolio-1.22-Setup-x64.exe');
+  assert.equal(filename, 'Kinfolio-1.28-Setup-x64.exe');
   assert.ok(catalog.includes(hash));
-  assert.ok(read(components).includes('Kinfolio 1.22'));
+  assert.ok(read(components).includes('Kinfolio 1.28'));
+  assert.ok(read('software.html').includes('software-catalog.js?v=kinfolio-128'));
+  assert.ok(read('software.html').includes('software-catalog.css?v=kinfolio-128'));
+  assert.ok(read('kinfolio-privacy.html').includes('Duplicate review and photo cleanup'));
+  assert.ok(read('kinfolio-privacy.html').includes('Revisión de duplicados y limpieza de fotos'));
 });
 
 test('Kinfolio tutorial, transcript and timed English captions are included in public hosting', () => {

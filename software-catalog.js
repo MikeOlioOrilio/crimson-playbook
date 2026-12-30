@@ -118,6 +118,39 @@
   const guideId = 'kinfolio-tutorial';
   const guidePath = 'assets/kinfolio/how-to-use-kinfolio';
   const hasGuide = item => item.id === 'kinfolio' && item.free;
+  const showsCleanup = item => hasGuide(item) && item.version === '1.28';
+  const verifiedReleases = [
+    {version:'1.28', name:'Kinfolio-1.28-Setup-x64.exe', sha256:'569d007cadf50e1b4b910e01823573650372c20e2554ed0629960578352be4f4',
+      checksum:'assets/kinfolio/Kinfolio-1.28-Setup-x64.exe.sha256.txt', components:'assets/kinfolio/Kinfolio-1.28-Components.txt'},
+    {version:'1.22', name:'Kinfolio-1.22-Setup-x64.exe', sha256:'4dc4fce36706f366081be45d094633aa38babd7cd1d05a0e7e267a0462e51f16',
+      checksum:'assets/kinfolio/Kinfolio-1.22-Setup-x64.exe.sha256.txt', components:'assets/kinfolio/Kinfolio-1.22-Components.txt'}
+  ];
+  function cleanupPreview() {
+    const section = node('section', '', 'kinfolio-cleanup');
+    section.id = 'kinfolio-cleanup';
+    section.setAttribute('aria-labelledby','kinfolio-cleanup-title');
+    const heading = node('h2','New in Kinfolio 1.28');
+    heading.id = 'kinfolio-cleanup-title';
+    const shots = node('div', '', 'kinfolio-comparisons');
+    for (const [title, url, alt] of [
+      ['Find Duplicates','assets/kinfolio/Kinfolio-1.28-find-duplicates.png',
+        'Two identical photos from different folders with a suggested copy to keep and an option to move the other to Recovery.'],
+      ['Photo cleanup','assets/kinfolio/Kinfolio-1.28-photo-cleanup.png',
+        'A sharper shot of a sailboat beside a softer shot flagged for possible blur, with a Save pick button under each.']
+    ]) {
+      const open = link('',url,'software-screenshot-link');
+      open.setAttribute('aria-label','Enlarge the ' + title + ' screenshot');
+      open.append(screenshot({url,alt}),node('span', title + ' ↗'));
+      shots.append(open);
+    }
+    const tips = node('details','','kinfolio-help');
+    tips.append(node('summary','How to review copies and keep your favorites'),
+      node('p','Back up your files first. Open Find Duplicates and choose your scanned library or specific folders. Start with 25 groups per batch or change the batch size as you go. When a protected exact copy has extra names or a place, use Combine labels to review what can be added to the copy you keep.'),
+      node('p','Review moves before confirming. Kinfolio puts extra copies in a Kinfolio Recovery subfolder beside the originals. You can undo the last move or restore individual copies. Moving files does not free space. Permanent deletion is a separate step in Recovery and cannot be undone.'),
+      node('p','For similar shots, choose Photo cleanup on the Scan tab in Find Duplicates. Compare the suggestions, choose Save pick and use Export picks to copy your favorites into a new folder. Export your picks before starting a new cleanup search.'));
+    section.append(heading, shots, tips);
+    return section;
+  }
   const chapters = [
     [0, 'Getting started'],
     [8, 'Scan photos and videos'],
@@ -269,6 +302,7 @@
     }
     if (hasGuide(item)) {
       const jumps = node('div', '', 'kinfolio-jumps');
+      if (showsCleanup(item)) jumps.append(link('What’s new in 1.28 ↓', '#kinfolio-cleanup', 'text-link software-gallery-jump'));
       jumps.append(link('Watch how to use Kinfolio · 2:28', '#' + guideId, 'text-link software-gallery-jump'));
       if (item.screenshots.length) jumps.append(link('View screenshots ↓', '#software-screenshots', 'text-link software-gallery-jump'));
       heading.append(jumps);
@@ -278,6 +312,7 @@
     const body = node('div', '', 'software-item-body');
     const description = node('div', '', 'software-description');
     if (hasGuide(item)) description.append(kinfolioGuide());
+    if (showsCleanup(item)) description.append(cleanupPreview());
     if (item.description || item.summary) {
       for (const paragraph of (item.description || item.summary).split(/\n\s*\n/)) {
         if (paragraph.trim()) description.append(node('p',paragraph.trim()));
@@ -328,12 +363,12 @@
     if (showInstaller && item.sha256) {
       const verify = node('details','','software-checksum');
       verify.append(node('summary',trial ? 'SHA-256 checksum' : 'Download checksum'),node('code',item.sha256));
-      if (item.id === 'kinfolio' && item.version === '1.22' &&
-          item.downloadName === 'Kinfolio-1.22-Setup-x64.exe' &&
-          item.sha256.toLowerCase() === '4dc4fce36706f366081be45d094633aa38babd7cd1d05a0e7e267a0462e51f16') {
+      const release = hasGuide(item) && verifiedReleases.find(r => item.version === r.version &&
+        item.downloadName === r.name && item.sha256.toLowerCase() === r.sha256);
+      if (release) {
         const files = node('div', '', 'kinfolio-policies');
-        files.append(link('Checksum file', 'assets/kinfolio/Kinfolio-1.22-Setup-x64.exe.sha256.txt', 'text-link'),
-          link('Components and licenses', 'assets/kinfolio/Kinfolio-1.22-Components.txt', 'text-link'));
+        files.append(link('Checksum file', release.checksum, 'text-link'),
+          link('Components and licenses', release.components, 'text-link'));
         verify.append(files);
       }
       aside.append(verify);
@@ -372,6 +407,9 @@
         if (url.endsWith('#es')) a.lang = 'es';
         policies.append(a);
       }
+      if (showsCleanup(item)) {
+        aside.append(node('p','Updating Kinfolio? Finish any scans or transfers and close the app. Run Setup under the same Windows account to keep your library and labels.','software-file'));
+      }
       aside.append(node('p', 'The Windows installer is unsigned. Windows may show an unknown publisher warning. Check the download checksum before running it.', 'software-file'), policies);
     }
     body.append(description, aside);
@@ -393,7 +431,8 @@
       }
       gallery.append(title,grid);
       if (item.id === 'kinfolio' && item.free) {
-        gallery.append(node('p','The screenshots and tutorial show Kinfolio 1.21 with AI-generated sample photos. Photo requests are available in version 1.22 and later.', 'software-file'));
+        gallery.append(node('p','These library screenshots and the tutorial show Kinfolio 1.21 with AI-generated sample photos.', 'software-file'));
+        if (showsCleanup(item)) gallery.append(link('View the 1.28 cleanup screenshots ↑','#kinfolio-cleanup','text-link software-gallery-jump'));
       }
       detail.append(gallery);
     }
@@ -406,8 +445,9 @@
     }
     announce('');
     // The target only exists after the async catalog response.
-    if (hasGuide(item) && location.hash === '#' + guideId) {
-      get(guideId).scrollIntoView({block:'start', behavior:'instant'});
+    if (hasGuide(item) && (location.hash === '#' + guideId ||
+        location.hash === '#software-screenshots' || (showsCleanup(item) && location.hash === '#kinfolio-cleanup'))) {
+      get(location.hash.slice(1))?.scrollIntoView({block:'start', behavior:'instant'});
     }
   }
 

@@ -130,12 +130,14 @@
     conversation.length = 0;
     log.replaceChildren();
     const welcome = message('assistant', onKinfolio
-      ? 'Ask how to find a memory by person, year or place, or send a video to your phone. You can ask in English or Spanish. Please keep personal photos and names private.'
+      ? 'Ask how to find family photos, review duplicates or pick a favorite shot. You can ask in English or Spanish. Please keep personal photos and names private.'
       : 'Ask about our training, certifications, software, company document services, or how to get started.');
     const suggestions = element('div', 'rk-guide-suggestions');
     const questions = onKinfolio ? [
       ['Install Kinfolio', 'How do I download and install Kinfolio on my PC?'],
       ['Scan my photos', 'How do I scan my first folder and name faces in Kinfolio?'],
+      ['Find duplicates', 'How do I compare copies in Kinfolio and restore a file from Recovery?'],
+      ['Photo cleanup', 'How can I use Photo cleanup in Kinfolio to choose and export a favorite shot without moving any originals?'],
       ['Find people together', 'How do I find photos with two specific people together in Kinfolio?'],
       ['Search by year or place', 'How do I find photos from a certain year or place in Kinfolio?'],
       ['Send to Phone', 'How do I send a video from Kinfolio to my phone?'],

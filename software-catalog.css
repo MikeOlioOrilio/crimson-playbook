@@ -192,6 +192,14 @@
   object-fit: contain;
 }
 .kinfolio-plans { margin-block-start: 30px; }
+.kinfolio-cleanup { margin: 28px 0; scroll-margin-top: 68px; }
+.kinfolio-cleanup h2 { font: 400 32px/1.15 var(--serif); color: #fff; margin-bottom: 12px; }
+.kinfolio-comparisons { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,230px),1fr)); gap: 16px; margin-top: 18px; }
+.kinfolio-comparisons img { aspect-ratio: 1.53; }
+.kinfolio-comparisons a { color: #cef3da; font-weight: 600; font-size: 15px; }
+.kinfolio-comparisons span { display: block; padding: 10px 14px; text-decoration: underline; text-underline-offset: 4px; }
+.kinfolio-comparisons a:hover, .kinfolio-comparisons a:focus-visible { border-color: #a7e3be; }
+.kinfolio-cleanup .kinfolio-help { margin-block-start: 15px; }
 .kinfolio-plans h2 { font: 400 32px/1.15 var(--serif); color: #fff; margin-block-end: 12px; }
 .kinfolio-plans dl { margin: 18px 0; border-bottom: 1px solid #d0e4d733; }
 .kinfolio-plans dt { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 12px; padding-top: 12px; border-top: 1px solid #d0e4d733; font-weight: 600; color: #f0f5f1; }
