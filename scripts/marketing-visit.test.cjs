@@ -62,8 +62,21 @@ async function browse(item,rkMarketing,{search='?id='+item.id,prerendering=false
     fetch:async()=>({ok:true,json:async()=>({items:[item],purchasingEnabled:enabled})}),window:{rkMarketing}});
   await new Promise(resolve=>setImmediate(resolve));
   assert.ok(ids['software-retry'].hidden,'catalog rendered without errors');
-  return {events,links:nodes.filter(n=>n.href),link:title=>nodes.find(n=>n.href&&n.textContent===title)};
+  return {events,nodes,links:nodes.filter(n=>n.href),link:title=>nodes.find(n=>n.href&&n.textContent===title)};
 }
+
+test('both Windows downloads explain how to check the publisher and when to stop',async()=>{
+  for (const item of [kinfolio,pocket]) {
+    const {nodes}=await browse(item);
+    const copy=nodes.map(node=>node.textContent).join(' ');
+    assert.match(copy,/Signed by Real Knowledge LLC/);
+    assert.match(copy,/Properties → Digital Signatures → Details/);
+    assert.match(copy,/Don’t run .*SmartScreen blocks/);
+    assert.match(copy,/signature is missing or invalid/);
+    assert.match(copy,/publisher isn’t Real Knowledge LLC/);
+    assert.doesNotMatch(copy,/unsigned|unknown publisher|run anyway/i);
+  }
+});
 
 test('Kinfolio and trial download requests use the right channel and stay separate from paid checkout',async()=>{
   for (const [item,label,url] of [[kinfolio,'Download free',installer],[pocket,'Download free trial',trial]]) {
@@ -136,7 +149,7 @@ test('only a displayed program detail page counts, including after prerender act
 
 test('Kinfolio 1.28 shows cleanup previews and verified installer files only for the matching release',async()=>{
   const [sha256,downloadName]=read('assets/kinfolio/Kinfolio-1.28-Setup-x64.exe.sha256.txt').trim().split(/\s+/);
-  const release={...kinfolio,sha256,downloadName,downloadBytes:130191326};
+  const release={...kinfolio,sha256,downloadName,downloadBytes:130243640};
   const page=await browse(release);
   assert.equal(page.link('Download free').href,installer);
   assert.equal(page.link('Checksum file').href,'assets/kinfolio/'+downloadName+'.sha256.txt');

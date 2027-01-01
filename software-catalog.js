@@ -81,6 +81,7 @@
   const pocketFerrySetup = 'PocketFerry-' + pocketFerryVersion + '-Setup-x64.exe';
   const trialUrl = apiOrigin + '/api/software-catalog?action=trial-download&id=pocket-ferry';
   const hasTrial = item => item.id === 'pocket-ferry' && item.priceCents > 0;
+  const installerGuidance = 'Signed by Real Knowledge LLC. To verify, right-click the installer and open Properties → Digital Signatures → Details. Don’t run it if SmartScreen blocks it, the signature is missing or invalid, or the publisher isn’t Real Knowledge LLC.';
   const downloadSources = new Set(['youtube','linkedin','instagram','facebook','direct','search','referral']);
 
   function measureSoftware(item, stage) {
@@ -120,7 +121,7 @@
   const hasGuide = item => item.id === 'kinfolio' && item.free;
   const showsCleanup = item => hasGuide(item) && item.version === '1.28';
   const verifiedReleases = [
-    {version:'1.28', name:'Kinfolio-1.28-Setup-x64.exe', sha256:'569d007cadf50e1b4b910e01823573650372c20e2554ed0629960578352be4f4',
+    {version:'1.28', name:'Kinfolio-1.28-Setup-x64.exe', sha256:'27a783cf0668007348d4910869e1487e72f084d1d43284a3b2c8dbb1b7b33bde',
       checksum:'assets/kinfolio/Kinfolio-1.28-Setup-x64.exe.sha256.txt', components:'assets/kinfolio/Kinfolio-1.28-Components.txt'},
     {version:'1.22', name:'Kinfolio-1.22-Setup-x64.exe', sha256:'4dc4fce36706f366081be45d094633aa38babd7cd1d05a0e7e267a0462e51f16',
       checksum:'assets/kinfolio/Kinfolio-1.22-Setup-x64.exe.sha256.txt', components:'assets/kinfolio/Kinfolio-1.22-Components.txt'}
@@ -350,7 +351,7 @@
     if (trial) {
       aside.append(node('p','Sign in to Real Knowledge only to buy or restore Pocket Ferry.','software-file'),
         link('Restore purchase',apiOrigin+'/software/?id=pocket-ferry&access=purchase','text-link software-owned-link'),
-        node('p','This installer is unsigned. Windows may show an unknown publisher warning.','software-file pocket-ferry-installer'));
+        node('p',installerGuidance,'software-file pocket-ferry-installer'));
     } else if (item.priceCents > 0) {
       aside.append(node('p','Already purchased or received access?', 'software-file'),
         link('Sign in to download',apiOrigin+'/software/?id='+encodeURIComponent(item.id),'text-link software-owned-link'));
@@ -410,7 +411,7 @@
       if (showsCleanup(item)) {
         aside.append(node('p','Updating Kinfolio? Finish any scans or transfers and close the app. Run Setup under the same Windows account to keep your library and labels.','software-file'));
       }
-      aside.append(node('p', 'The Windows installer is unsigned. Windows may show an unknown publisher warning. Check the download checksum before running it.', 'software-file'), policies);
+      aside.append(node('p', installerGuidance, 'software-file'), policies);
     }
     body.append(description, aside);
     detail.append(back, heading, body);
