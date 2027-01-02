@@ -82,7 +82,7 @@
   const trialUrl = apiOrigin + '/api/software-catalog?action=trial-download&id=pocket-ferry';
   const hasTrial = item => item.id === 'pocket-ferry' && item.priceCents > 0;
   const installerGuidance = 'Signed by Real Knowledge LLC. To verify, right-click the installer and open Properties → Digital Signatures → Details. Don’t run it if SmartScreen blocks it, the signature is missing or invalid, or the publisher isn’t Real Knowledge LLC.';
-  const downloadSources = new Set(['youtube','linkedin','instagram','facebook','direct','search','referral']);
+  const downloadSources = new Set(['youtube','linkedin','instagram','facebook','pinterest','tiktok','direct','search','referral']);
 
   function measureSoftware(item, stage) {
     try {

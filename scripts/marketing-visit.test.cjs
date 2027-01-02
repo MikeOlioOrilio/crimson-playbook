@@ -105,10 +105,17 @@ test('Kinfolio and trial download requests use the right channel and stay separa
     download.events.click({defaultPrevented:true});
     assert.equal(software.length,3);
     assert.deepEqual(purchase,item.free?['products']:['products','clicks']);
-    for(const channel of ['direct','referral','facebook','search','',undefined,'instagram&user=123','session-id','youtube-find']) {
+    const accepted=['direct','referral','facebook','search','pinterest','tiktok'];
+    for(const channel of [...accepted,'',undefined,'instagram&user=123','session-id','youtube-find','pinterest&user=123']) {
       source=channel;
       download.events.contextmenu();
-      assert.equal(download.href,['direct','referral','facebook','search'].includes(channel)?url+'&src='+channel:url);
+      assert.equal(download.href,accepted.includes(channel)?url+'&src='+channel:url);
+    }
+    for(const channel of ['pinterest','tiktok']) {
+      source=channel;
+      download.events.click({});
+      assert.equal(download.href,url+'&src='+channel);
+      assert.deepEqual(software.at(-1),['download',item.id,item.version]);
     }
   }
 });
