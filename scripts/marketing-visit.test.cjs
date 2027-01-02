@@ -201,10 +201,48 @@ test('Kinfolio 1.28 shows cleanup previews and verified installer files only for
   }
 });
 
-test('Pocket Ferry delivery keeps its installer and attachment header after the trial redirect',()=>{
-  const path='/assets/pocket-ferry/PocketFerry-1.1-Setup-x64.exe';
-  const route=JSON.parse(read('firebase.json')).hosting.headers.find(h=>h.source===path);
-  assert.equal(route.headers.find(h=>h.key==='Content-Disposition').value,
-    'attachment; filename="PocketFerry-1.1-Setup-x64.exe"');
-  assert.ok(read('scripts/build-hosting.cjs').includes(path.slice(1)));
+test('Pocket Ferry trial attachments remain available across version changes',()=>{
+  for(const version of ['1.1','1.2']){
+    const filename='PocketFerry-'+version+'-Setup-x64.exe';
+    const path='/assets/pocket-ferry/'+filename;
+    const route=JSON.parse(read('firebase.json')).hosting.headers.find(h=>h.source===path);
+    assert.equal(route.headers.find(h=>h.key==='Content-Disposition').value,
+      'attachment; filename="'+filename+'"');
+    assert.ok(read('scripts/build-hosting.cjs').includes(path.slice(1)));
+  }
+});
+
+test('Pocket Ferry 1.2 explains the hotspot option and keeps the signed trial, purchase and metrics together',async()=>{
+  const dir='assets/pocket-ferry/';
+  const checksum=dir+'PocketFerry-1.2-Setup-x64.exe.sha256.txt';
+  const [sha256,downloadName]=read(checksum).trim().split(/\s+/);
+  const bytes=readFileSync(join(__dirname,'..',dir,downloadName));
+  assert.equal(require('node:crypto').createHash('sha256').update(bytes).digest('hex'),sha256);
+  const release={...pocket,version:'1.2',sha256,downloadName,downloadBytes:bytes.length};
+  const events=[];
+  const page=await browse(release,{software:(...args)=>events.push(args)});
+  const copy=page.nodes.map(n=>n.textContent).join(' ');
+  assert.equal(page.link('How to use a hotspot ↓').href,'#pocket-ferry-hotspot');
+  assert.ok(page.nodes.some(n=>n.id==='pocket-ferry-hotspot'));
+  assert.match(copy,/Personal Hotspot on your iPhone/);
+  assert.match(copy,/Mobile Hotspot on Android/);
+  assert.match(copy,/strong password/);
+  assert.match(copy,/without encryption/);
+  assert.match(copy,/Some hotspots block local connections/);
+  assert.match(copy,/60 seconds/);
+  assert.match(copy,/3 free transfer sessions/);
+  assert.match(copy,/\$4\.99 once/);
+  assert.equal(page.link('Buy unlimited sessions').href,pocket.checkoutUrl);
+  assert.equal(page.link('Checksum file').href,checksum);
+  assert.equal(page.link('Download free trial').href,trial);
+  page.link('Download free trial').events.click({});
+  assert.deepEqual(events,[['view','pocket-ferry','1.2'],['download','pocket-ferry','1.2']]);
+  for(const change of [{version:'1.1'},{downloadName:'wrong.exe'},{sha256:'f'.repeat(64)}]){
+    const preview=await browse({...release,...change});
+    assert.equal(preview.link('Checksum file'),undefined);
+  }
+  for(const other of [pocket,kinfolio]){
+    const preview=await browse(other);
+    assert.equal(preview.link('How to use a hotspot ↓'),undefined);
+  }
 });

@@ -77,8 +77,7 @@
   function priceLabel(item) {
     return item.free ? 'Free' : item.priceCents > 0 ? currency.format(item.priceCents / 100) : 'Unavailable';
   }
-  const pocketFerryVersion = '1.1';
-  const pocketFerrySetup = 'PocketFerry-' + pocketFerryVersion + '-Setup-x64.exe';
+  const pocketFerryHash = '60508650f26604e42e42070537e6c0a31cff9a4bc3a4806be9ec89c9bff89fb0';
   const trialUrl = apiOrigin + '/api/software-catalog?action=trial-download&id=pocket-ferry';
   const hasTrial = item => item.id === 'pocket-ferry' && item.priceCents > 0;
   const installerGuidance = 'Signed by Real Knowledge LLC. To verify, right-click the installer and open Properties → Digital Signatures → Details. Don’t run it if SmartScreen blocks it, the signature is missing or invalid, or the publisher isn’t Real Knowledge LLC.';
@@ -86,7 +85,7 @@
 
   function measureSoftware(item, stage) {
     try {
-      window.rkMarketing?.software?.(stage, item.id, hasTrial(item) ? pocketFerryVersion : item.version);
+      window.rkMarketing?.software?.(stage, item.id, item.version);
     } catch { /* A blocked visit helper must never interrupt the storefront. */ }
   }
 
@@ -308,6 +307,24 @@
     catalog.hidden = false;
     announce('');
   }
+  function hotspotGuide() {
+    const guide = node('section', '', 'pocket-ferry-hotspot');
+    guide.id = 'pocket-ferry-hotspot';
+    guide.setAttribute('aria-labelledby', 'hotspot-title');
+    const title = node('h2', 'Use your phone’s hotspot');
+    title.id = 'hotspot-title';
+    const steps = node('ol');
+    steps.append(
+      node('li','Turn on Personal Hotspot on your iPhone or Mobile Hotspot on Android. Use a strong password and connect only your PC to that network.'),
+      node('li','In Pocket Ferry, click Try again if the old code expired. Refresh the list beside Computer network, choose Wi-Fi and create a new QR code.'),
+      node('li','Scan the code with the phone providing the hotspot. Open the link within 60 seconds and approve on the PC only if the six digits match.')
+    );
+    guide.append(title,
+      node('p','Away from home? Work and guest Wi-Fi can block connections between devices. Where permitted, try your own cellular hotspot.'),
+      steps,
+      node('p','Some hotspots block local connections too. Pocket Ferry still transfers files without encryption. Cloud files and background apps may use cellular data.','hotspot-note'));
+    return guide;
+  }
   function renderDetail(item, enabled) {
     intro.hidden = true;
     document.title = item.name + ' | Software | Real Knowledge LLC';
@@ -319,7 +336,14 @@
     if (item.summary && item.description && !item.description.startsWith(item.summary.replace(/…$/, ''))) {
       heading.append(node('p', item.summary, 'software-lead'));
     }
-    if (hasGuide(item)) {
+    const trial = hasTrial(item);
+    const showHotspot = trial && item.version === '1.2';
+    if (showHotspot) {
+      const jumps = node('div', '', 'pocket-ferry-jumps');
+      jumps.append(link('How to use a hotspot ↓','#pocket-ferry-hotspot','text-link software-gallery-jump'));
+      if (item.screenshots.length) jumps.append(link('View screenshots ↓','#software-screenshots','text-link software-gallery-jump'));
+      heading.append(jumps);
+    } else if (hasGuide(item)) {
       const jumps = node('div', '', 'kinfolio-jumps');
       if (showsRequests(item)) jumps.append(link('What’s new in 1.29 ↓', '#kinfolio-requests', 'text-link software-gallery-jump'));
       else if (showsCleanup(item)) jumps.append(link('What’s new in 1.28 ↓', '#kinfolio-cleanup', 'text-link software-gallery-jump'));
@@ -339,9 +363,9 @@
         if (paragraph.trim()) description.append(node('p',paragraph.trim()));
       }
     }
-    const trial = hasTrial(item);
     if (trial) {
       description.append(node('p','You can send or receive multiple files in one session. A session counts when the first file transfers successfully, including when you open a full-size original on your phone. Thumbnails and failed attempts don’t count.'));
+      if (showHotspot) description.append(hotspotGuide());
     }
     const aside = node('aside', '', trial ? 'software-release pocket-ferry-release' : 'software-release');
     aside.setAttribute('aria-label', 'Price and download');
@@ -376,7 +400,8 @@
       aside.append(node('p','Already purchased or received access?', 'software-file'),
         link('Sign in to download',apiOrigin+'/software/?id='+encodeURIComponent(item.id),'text-link software-owned-link'));
     }
-    const showInstaller = (item.free && action.url) || (trial && pocketFerrySetup === item.downloadName);
+    const showInstaller = (item.free && action.url) ||
+      (trial && ['1.1','1.2'].includes(item.version) && item.downloadName === 'PocketFerry-' + item.version + '-Setup-x64.exe');
     if (showInstaller && item.downloadName) {
       const size = item.downloadBytes ? ' · ' + new Intl.NumberFormat('en-US',{maximumFractionDigits:1}).format(item.downloadBytes / (1024*1024)) + ' MiB' : '';
       aside.append(node('p',item.downloadName+size,'software-file'));
@@ -384,6 +409,9 @@
     if (showInstaller && item.sha256) {
       const verify = node('details','','software-checksum');
       verify.append(node('summary',trial ? 'SHA-256 checksum' : 'Download checksum'),node('code',item.sha256));
+      if (showHotspot && item.sha256 === pocketFerryHash) {
+        verify.append(link('Checksum file', 'assets/pocket-ferry/' + item.downloadName + '.sha256.txt', 'text-link'));
+      }
       const release = hasGuide(item) && verifiedReleases.find(r => item.version === r.version &&
         item.downloadName === r.name && item.sha256.toLowerCase() === r.sha256);
       if (release) {

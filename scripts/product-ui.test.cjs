@@ -8,6 +8,17 @@ const {pageNames, renderPageHtml, syncPublicPages} = require('./product-ui.cjs')
 const root = path.resolve(__dirname, '..');
 const read = name => fs.readFileSync(path.join(root, name), 'utf8');
 
+test('The software page loads the Pocket Ferry 1.2 guide and the signed trial', () => {
+  assert.ok(read('software.html').includes('software-catalog.js?v=pocket-ferry-12'));
+  assert.ok(read('software.html').includes('software-catalog.css?v=pocket-ferry-12'));
+  const catalog = read('software-catalog.js');
+  assert.ok(catalog.includes('pocket-ferry-hotspot'));
+  const installer = 'assets/pocket-ferry/PocketFerry-1.2-Setup-x64.exe';
+  const hash = require('node:crypto').createHash('sha256').update(fs.readFileSync(path.join(root,installer))).digest('hex');
+  assert.ok(catalog.includes(hash));
+  assert.equal(read(installer+'.sha256.txt').trim(), hash+'  '+path.basename(installer));
+});
+
 test('Kinfolio request help and installer verification files match the release', () => {
   const catalog = read('software-catalog.js');
   assert.match(catalog, /Friends & media → Requests → Request photos/);
@@ -26,8 +37,6 @@ test('Kinfolio request help and installer verification files match the release',
   assert.equal(filename, 'Kinfolio-1.29-Setup-x64.exe');
   assert.ok(catalog.includes(hash));
   assert.ok(read(components).includes('Kinfolio 1.29'));
-  assert.ok(read('software.html').includes('software-catalog.js?v=kinfolio-129'));
-  assert.ok(read('software.html').includes('software-catalog.css?v=kinfolio-129'));
   const terms = read('kinfolio-terms.html'), privacy = read('kinfolio-privacy.html');
   assert.match(terms,/Sponsored photo and video requests[\s\S]*Solicitudes de fotos y videos patrocinadas/);
   assert.match(terms,/Complimentary Family[\s\S]*Family de cortesía/);

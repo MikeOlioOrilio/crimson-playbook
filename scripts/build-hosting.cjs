@@ -49,6 +49,8 @@ try {
     'assets/kinfolio/Kinfolio-1.28-Setup-x64.exe.sha256.txt', 'assets/kinfolio/Kinfolio-1.28-Components.txt',
     'assets/kinfolio/Kinfolio-1.28-find-duplicates.png', 'assets/kinfolio/Kinfolio-1.28-photo-cleanup.png',
     'assets/pocket-ferry/PocketFerry-1.1-Setup-x64.exe',
+    'assets/pocket-ferry/PocketFerry-1.2-Setup-x64.exe',
+    'assets/pocket-ferry/PocketFerry-1.2-Setup-x64.exe.sha256.txt',
     'software-catalog.js', 'software-catalog.css',
     'loading-status.js', 'loading-status.css', 'app.js', 'navigation.js', 'product-registry.js', 'account-navigation.js', 'certification-review-dates.js', 'certification-filters.js', 'company-document-pricing.js', 'styles.css', 'public-chat.js', 'public-chat.css', 'assets/logo.jpg',
     'admin/index.html', 'admin/instructor-guide.html', 'admin/admin.css', 'admin/admin.js',

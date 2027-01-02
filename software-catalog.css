@@ -172,6 +172,12 @@
 .software-checksum summary { cursor: pointer; }
 .software-checksum code { display: block; margin-block-start: 8px; overflow-wrap: anywhere; }
 .pocket-ferry-release { min-width: 0; line-height: 1.5; }
+.pocket-ferry-hotspot { margin-top: 30px; border-top: 1px solid #d0e4d733; padding-top: 24px; scroll-margin-top: 68px; }
+.pocket-ferry-hotspot h2 { font: 400 32px/1.15 var(--serif); color: #fff; margin-bottom: 12px; }
+.pocket-ferry-hotspot ol { margin: 16px 0; padding-left: 1.5em; max-width: 62ch; color: #e1eae5; font-size: 16px; line-height: 1.65; list-style: decimal; }
+.pocket-ferry-hotspot li { padding-left: .35em; margin-top: 10px; }
+.pocket-ferry-hotspot li::marker { color: #a7e3be; font-weight: 600; }
+.pocket-ferry-hotspot .hotspot-note { color: #c4d2c9; font-size: 14px; }
 .pocket-ferry-release .button { width: 100%; justify-content: center; text-align: center; font-size: 14px; white-space: normal; }
 .pocket-ferry-price, .pocket-ferry-installer { border-top: 1px solid #d0e4d733; margin-top: 18px; padding-top: 16px; }
 .pocket-ferry-price { font-size: 16px; font-weight: 600; color: #eff5f0; }
@@ -227,9 +233,9 @@
   margin-right: 9px;
 }
 .kinfolio-card-guide:hover, .kinfolio-video-links a:hover { color: white; }
-.kinfolio-jumps { display: flex; flex-wrap: wrap; column-gap: 26px; margin-top: 8px; }
-.kinfolio-jumps .text-link { margin-block: 0; gap: 0; }
-.kinfolio-jumps a:first-child { font-weight: 600; color: #d1f2da; }
+.kinfolio-jumps, .pocket-ferry-jumps { display: flex; flex-wrap: wrap; column-gap: 26px; margin-top: 8px; }
+.kinfolio-jumps .text-link, .pocket-ferry-jumps .text-link { margin-block: 0; gap: 0; }
+.kinfolio-jumps a:first-child, .pocket-ferry-jumps a:first-child { font-weight: 600; color: #d1f2da; }
 .kinfolio-guide { margin-bottom: 28px; min-width: 0; scroll-margin-top: 36px; }
 .kinfolio-player {
   position: relative;
