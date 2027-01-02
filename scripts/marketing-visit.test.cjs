@@ -6,6 +6,33 @@ const {join} = require('node:path');
 const vm = require('node:vm');
 const read = file => readFileSync(join(__dirname,'..',file),'utf8');
 
+test('Kinfolio 1.29 adds video requests without changing the free download or older releases',async()=>{
+  const [sha256,downloadName]=read('assets/kinfolio/Kinfolio-1.29-Setup-x64.exe.sha256.txt').trim().split(/\s+/);
+  const release={...kinfolio,version:'1.29',sha256,downloadName,downloadBytes:130241488};
+  const events=[];
+  const page=await browse(release,{software:(...args)=>events.push(args)});
+  const copy=page.nodes.map(n=>n.textContent).join(' ');
+  assert.equal(page.link('Download free').href,installer);
+  page.link('Download free').events.click({});
+  assert.deepEqual(events,[['view','kinfolio','1.29'],['download','kinfolio','1.29']]);
+  assert.equal(page.link('Checksum file').href,'assets/kinfolio/'+downloadName+'.sha256.txt');
+  assert.equal(page.link('Components and licenses').href,'assets/kinfolio/Kinfolio-1.29-Components.txt');
+  assert.equal(page.link('What’s new in 1.29 ↓').href,'#kinfolio-requests');
+  assert.ok(page.nodes.some(n=>n.id==='kinfolio-requests'));
+  assert.ok(page.nodes.some(n=>n.id==='kinfolio-cleanup'));
+  assert.ok(page.nodes.some(n=>n.id==='kinfolio-tutorial'));
+  assert.match(copy,/Request photos & videos/);
+  assert.match(copy,/60 files and 1,000 MB/);
+  assert.match(copy,/15 minutes and 512 MiB/);
+  assert.match(copy,/Family · Complimentary/);
+  assert.doesNotMatch(copy,/Videos are excluded|supports photo requests only|New in Kinfolio 1\.28/);
+  for(const alternate of [kinfolio,pocket,{...release,sha256:'0'.repeat(64)}]){
+    const preview=await browse(alternate);
+    assert.equal(preview.link('Checksum file'),undefined);
+    if(alternate.version!=='1.29') assert.equal(preview.link('What’s new in 1.29 ↓'),undefined);
+  }
+});
+
 test('only storefront pages request the shared first-party visit helper',()=>{
   for(const name of ['index','business','individuals','documents','software','certifications']) {
     const page = read(name+'.html');

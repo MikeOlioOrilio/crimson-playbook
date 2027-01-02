@@ -119,18 +119,36 @@
   const guideId = 'kinfolio-tutorial';
   const guidePath = 'assets/kinfolio/how-to-use-kinfolio';
   const hasGuide = item => item.id === 'kinfolio' && item.free;
-  const showsCleanup = item => hasGuide(item) && item.version === '1.28';
+  const showsRequests = item => hasGuide(item) && item.version === '1.29';
+  const showsCleanup = item => hasGuide(item) && ['1.28','1.29'].includes(item.version);
   const verifiedReleases = [
+    {version:'1.29', name:'Kinfolio-1.29-Setup-x64.exe', sha256:'3d77e2d391232f922bc7566d33514376a38588723306ec26b53801051e441daa',
+      checksum:'assets/kinfolio/Kinfolio-1.29-Setup-x64.exe.sha256.txt', components:'assets/kinfolio/Kinfolio-1.29-Components.txt'},
     {version:'1.28', name:'Kinfolio-1.28-Setup-x64.exe', sha256:'27a783cf0668007348d4910869e1487e72f084d1d43284a3b2c8dbb1b7b33bde',
       checksum:'assets/kinfolio/Kinfolio-1.28-Setup-x64.exe.sha256.txt', components:'assets/kinfolio/Kinfolio-1.28-Components.txt'},
     {version:'1.22', name:'Kinfolio-1.22-Setup-x64.exe', sha256:'4dc4fce36706f366081be45d094633aa38babd7cd1d05a0e7e267a0462e51f16',
       checksum:'assets/kinfolio/Kinfolio-1.22-Setup-x64.exe.sha256.txt', components:'assets/kinfolio/Kinfolio-1.22-Components.txt'}
   ];
-  function cleanupPreview() {
+  function requestPreview() {
+    const section = node('section', '', 'kinfolio-requests');
+    section.id = 'kinfolio-requests';
+    section.setAttribute('aria-labelledby','kinfolio-requests-title');
+    const heading = node('h2','New in Kinfolio 1.29');
+    heading.id = 'kinfolio-requests-title';
+    const steps = node('details','','kinfolio-help');
+    steps.append(node('summary','How to request photos and videos'),
+      node('p','Use Kinfolio 1.29 on both PCs for video requests. Open Sharing account & inbox from the three-dot menu and confirm your connection. Go to Friends & media → Requests → Request photos & videos.'),
+      node('p','Choose photos, videos or both. Set limits of up to 60 files and 1,000 MB total, including previews. Requests last up to seven days. Asking doesn’t reserve any allowance.'),
+      node('p','Tell your friend to click Refresh in Requests. They choose what to share from their library and check the total with Prepare copies. Compatible MP4, MOV or M4V clips can be up to 15 minutes and 512 MiB each, within your remaining limit.'),
+      node('p','Completed uploads count against your allowance even if you decline them later. Your friend pays nothing to reply. Older photo requests stay photo-only.'));
+    section.append(heading, node('p','Want the video of Grandma blowing out her candles, too? With Family or Family Plus, ask a friend for photos, videos or both. You cover the reply with your sharing allowance. Your friend can use the free app.'), steps);
+    return section;
+  }
+  function cleanupPreview(item) {
     const section = node('section', '', 'kinfolio-cleanup');
     section.id = 'kinfolio-cleanup';
     section.setAttribute('aria-labelledby','kinfolio-cleanup-title');
-    const heading = node('h2','New in Kinfolio 1.28');
+    const heading = node('h2',showsRequests(item) ? 'Find duplicates and compare photos' : 'New in Kinfolio 1.28');
     heading.id = 'kinfolio-cleanup-title';
     const shots = node('div', '', 'kinfolio-comparisons');
     for (const [title, url, alt] of [
@@ -303,7 +321,8 @@
     }
     if (hasGuide(item)) {
       const jumps = node('div', '', 'kinfolio-jumps');
-      if (showsCleanup(item)) jumps.append(link('What’s new in 1.28 ↓', '#kinfolio-cleanup', 'text-link software-gallery-jump'));
+      if (showsRequests(item)) jumps.append(link('What’s new in 1.29 ↓', '#kinfolio-requests', 'text-link software-gallery-jump'));
+      else if (showsCleanup(item)) jumps.append(link('What’s new in 1.28 ↓', '#kinfolio-cleanup', 'text-link software-gallery-jump'));
       jumps.append(link('Watch how to use Kinfolio · 2:28', '#' + guideId, 'text-link software-gallery-jump'));
       if (item.screenshots.length) jumps.append(link('View screenshots ↓', '#software-screenshots', 'text-link software-gallery-jump'));
       heading.append(jumps);
@@ -313,7 +332,8 @@
     const body = node('div', '', 'software-item-body');
     const description = node('div', '', 'software-description');
     if (hasGuide(item)) description.append(kinfolioGuide());
-    if (showsCleanup(item)) description.append(cleanupPreview());
+    if (showsRequests(item)) description.append(requestPreview());
+    if (showsCleanup(item)) description.append(cleanupPreview(item));
     if (item.description || item.summary) {
       for (const paragraph of (item.description || item.summary).split(/\n\s*\n/)) {
         if (paragraph.trim()) description.append(node('p',paragraph.trim()));
@@ -379,7 +399,9 @@
       plans.setAttribute('aria-labelledby', 'kinfolio-plans-title');
       const title = node('h2', 'Sharing with friends');
       title.id = 'kinfolio-plans-title';
-      plans.append(title, node('p', 'Looking for Grandma’s reunion photos? With Family or Family Plus, ask a connected friend and cover their reply with your allowance. They can choose photos and send them to you for free. Receiving files is free. Online accounts are for adults 18 and older.'));
+      plans.append(title, node('p', showsRequests(item) ?
+        'Receiving files and replying to sponsored requests are free. Choose a plan to send your own files or cover a friend’s reply. Online accounts are for adults 18 and older.' :
+        'Looking for Grandma’s reunion photos? With Family or Family Plus, ask a connected friend and cover their reply with your allowance. They can choose photos and send them to you for free. Receiving files is free. Online accounts are for adults 18 and older.'));
       const rates = node('dl');
       for (const [name, price, allowance] of [
         ['Family', '$29.99 / year', '5 GB and 1,000 file deliveries per month'],
@@ -390,13 +412,15 @@
         term.append(node('span', price));
         rates.append(term, node('dd', allowance));
       }
-      plans.append(rates, node('p', 'Prices are in US dollars plus applicable taxes. Plans renew automatically each year. Cancel in the app before renewal to keep access through your paid term. Unused monthly allowances reset. Extra packs carry over and require an active plan.'));
+      plans.append(rates, node('p', 'Prices are in US dollars plus applicable taxes. Plans renew automatically each year. Cancel in the app before renewal to keep access through your paid term. Unused monthly allowances reset. Extra packs carry over and require an active paid plan.'));
+      if (showsRequests(item)) plans.append(node('p','If your account shows Family · Complimentary, you have the Family monthly allowance at no charge. Use Refresh balance to check for an end date. This access never turns into a paid subscription.'));
       description.append(plans);
       const help = node('details', '', 'kinfolio-help');
       help.append(node('summary', 'Getting started with sharing'),
         node('p','Open Sharing account & inbox from the three-dot menu. Sign in, open Friends & media and confirm your connection. To send your own photos or videos, select them under a named person or With people, then choose Share with Friends.'),
+        ...(showsRequests(item) ? [link('How to request photos and videos ↑','#kinfolio-requests','text-link')] : [
         node('p','To request photos, both people need Kinfolio 1.22 or later. Open Friends & media → Requests → Request photos. Write a private note and set limits of up to 60 photos and 1,000 MB total. Tell your friend to click Refresh in Requests. Requests expire after seven days.'),
-        node('p','To reply for free, click Choose photos in the request. Pick a name in your library, select the photos and review them before sending. Completed uploads and previews use the requester’s allowance, even if later declined. Videos are excluded.'),
+        node('p','To reply for free, click Choose photos in the request. Pick a name in your library, select the photos and review them before sending. Completed uploads and previews use the requester’s allowance, even if later declined. This version supports photo requests only.')]),
         node('p','Recipients can review, save or decline each item. Unclaimed deliveries expire after seven days. Keep your originals. For help, email info@realknowledgeonline.com.'));
       description.append(help);
       const policies = node('div', '', 'kinfolio-policies');
@@ -447,6 +471,7 @@
     announce('');
     // The target only exists after the async catalog response.
     if (hasGuide(item) && (location.hash === '#' + guideId ||
+        (showsRequests(item) && location.hash === '#kinfolio-requests') ||
         location.hash === '#software-screenshots' || (showsCleanup(item) && location.hash === '#kinfolio-cleanup'))) {
       get(location.hash.slice(1))?.scrollIntoView({block:'start', behavior:'instant'});
     }

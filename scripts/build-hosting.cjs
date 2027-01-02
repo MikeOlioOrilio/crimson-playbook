@@ -45,6 +45,7 @@ try {
     'assets/kinfolio/how-to-use-kinfolio.mp4', 'assets/kinfolio/how-to-use-kinfolio.jpg',
     'assets/kinfolio/how-to-use-kinfolio.en.vtt', 'assets/kinfolio/how-to-use-kinfolio.txt',
     'assets/kinfolio/Kinfolio-1.22-Setup-x64.exe.sha256.txt', 'assets/kinfolio/Kinfolio-1.22-Components.txt',
+    'assets/kinfolio/Kinfolio-1.29-Setup-x64.exe.sha256.txt', 'assets/kinfolio/Kinfolio-1.29-Components.txt',
     'assets/kinfolio/Kinfolio-1.28-Setup-x64.exe.sha256.txt', 'assets/kinfolio/Kinfolio-1.28-Components.txt',
     'assets/kinfolio/Kinfolio-1.28-find-duplicates.png', 'assets/kinfolio/Kinfolio-1.28-photo-cleanup.png',
     'assets/pocket-ferry/PocketFerry-1.1-Setup-x64.exe',

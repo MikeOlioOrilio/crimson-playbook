@@ -1,0 +1,75 @@
+Kinfolio 1.29 for Windows x64
+Real Knowledge LLC
+https://realknowledgeonline.com/software.html?id=kinfolio
+
+The application uses these components. Their respective licenses apply.
+Offline towns and coordinates derived from GeoNames. See GeoNames.txt.
+Qt Spanish messages are distributed under the same terms as the Qt libraries.
+Python 3.13.12, PSF license. See runtime/LICENSE.txt.
+https://www.python.org/downloads/release/python-31312/
+
+Segno 1.6.6 generates transfer QR codes locally. Copyright (c) 2016 - 2025,
+Lars Heuer. See Segno.txt for the BSD license and notices.
+https://pypi.org/project/segno/1.6.6/
+
+Qt for Python / PySide6 Essentials, Shiboken and Qt 6.12.1.
+Copyright The Qt Company Ltd and contributors. Kinfolio uses the LGPLv3
+option for the included Qt libraries. These are dynamically linked
+libraries. Users may inspect and replace these components with compatible
+versions and debug modifications. LGPL-3.0.txt and GPL-3.0.txt are here.
+Component metadata is under runtime/Lib/site-packages. Upstream sources
+https://code.qt.io/cgit/pyside/pyside-setup.git/?h=6.12.1
+https://code.qt.io/cgit/qt/qtbase.git/?h=6.12.1
+https://code.qt.io/cgit/qt/qtsvg.git/?h=6.12.1
+https://code.qt.io/cgit/qt/qtimageformats.git/?h=6.12.1
+https://download.qt.io/official_releases/qt/6.12/6.12.1/
+
+ONNX Runtime DirectML 1.24.4. See runtime/Lib/site-packages/onnxruntime
+for the license, privacy statement and third-party notices.
+https://github.com/microsoft/onnxruntime/tree/v1.24.4
+
+OpenCV Zoo YuNet and SFace use the MIT and Apache 2.0 licenses, respectively.
+Open Model Zoo open-closed-eye-0001 (Intel Corporation, Apache 2.0) runs
+locally when the user enables the optional check for possible blinks.
+See app/models/SOURCES.txt and the accompanying model licenses.
+ExifTool 13.68 runs separately. See app/tools/ABOUT.txt and its distribution.
+
+Online sharing uses PyNaCl 1.6.2 (Apache 2.0) and the included libsodium
+library (ISC), with cffi 2.1.1 and pycparser 3.12. License texts and credits
+are under runtime/Lib/site-packages in the following files.
+  pynacl-1.6.2.dist-info/licenses/LICENSE
+  pynacl-1.6.2.dist-info/licenses/licenses/LICENSE.libsodium.txt
+  cffi-2.1.1.dist-info/licenses/LICENSE
+  pycparser-3.12.dist-info/licenses/LICENSE
+
+PyAV 19.1.0, BSD 3-Clause. Copyright retained by the original committers.
+See runtime/Lib/site-packages/av-19.1.0.dist-info/licenses.
+https://github.com/PyAV-Org/PyAV/tree/v19.1.0
+PyAV loads the FFmpeg 9.1 libraries in runtime/Lib/site-packages/av.libs.
+Copyright the FFmpeg developers and contributors. The included build
+identifies its license as LGPL v3 or later. The libraries are dynamically
+linked and may be replaced with compatible builds. See LGPL-3.0.txt and
+GPL-3.0.txt in this folder. Source and build information
+https://ffmpeg.org/releases/ffmpeg-9.1.tar.xz
+https://github.com/PyAV-Org/pyav-ffmpeg
+
+Image and numerical libraries are in runtime/Lib/site-packages. See their
+respective dist-info directories for license texts and notices.
+https://pypi.org/project/numpy/2.5.5/
+https://pypi.org/project/pillow/13.0.0/
+https://pypi.org/project/rawpy/0.28.0/
+https://pypi.org/project/pi-heif/1.4.0/
+The HEIC reader is the decode-only pi-heif distribution with LGPL components.
+https://github.com/strukturag/libheif/tree/v1.23.0
+https://github.com/strukturag/libde265/tree/v1.1.1
+https://github.com/LibRaw/LibRaw
+
+Source for the interface, catalog, model processing, scan and export logic
+is in app. The C# launcher uses the .NET Framework and starts the included
+pythonw.exe with app/start.py. To run from source inside this distribution,
+open a command window in Kinfolio and run
+runtime\python.exe -B -X utf8 app\start.py
+
+
+Windows installer built with Inno Setup 7.1.1 by Jordan Russell and Martijn Laan.
+https://jrsoftware.org/
